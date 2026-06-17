@@ -29,38 +29,37 @@ import static shared.Utils.*;
 public class _01_Advanced_RAG_with_Query_Compression_Example {
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
      * <p>
-     * Advanced RAG in LangChain4j is described here: https://github.com/langchain4j/langchain4j/pull/538
+     * LangChain4j中的高级RAG描述见：https://github.com/langchain4j/langchain4j/pull/538
      * <p>
-     * This example illustrates the implementation of a more sophisticated RAG application
-     * using a technique known as "query compression".
-     * Often, a query from a user is a follow-up question that refers back to earlier parts of the conversation
-     * and lacks all the necessary details for effective retrieval.
-     * For example, consider this conversation:
-     * User: What is the legacy of John Doe?
-     * AI: John Doe was a...
-     * User: When was he born?
+     * 此示例演示了使用一种称为"查询压缩"的技术实现更复杂的RAG应用程序。
+     * 通常情况下，用户的查询是引用对话早期部分的后续问题，
+     * 缺乏有效检索所需的所有必要细节。
+     * 例如，考虑以下对话：
+     * 用户：John Doe的遗产是什么？
+     * AI：John Doe是...
+     * 用户：他什么时候出生的？
      * <p>
-     * In such scenarios, using a basic RAG approach with a query like "When was he born?"
-     * would likely fail to find articles about John Doe, as it doesn't contain "John Doe" in the query.
-     * Query compression involves taking the user's query and the preceding conversation, then asking the LLM
-     * to "compress" this into a single, self-contained query.
-     * The LLM should generate a query like "When was John Doe born?".
-     * This method adds a bit of latency and cost but significantly enhances the quality of the RAG process.
-     * It's worth noting that the LLM used for compression doesn't have to be the same as the one
-     * used for conversation. For instance, you might use a smaller local model trained for summarization.
+     * 在这种情况下，使用像"他什么时候出生的？"这样的查询进行基本RAG
+     * 很可能无法找到关于John Doe的文章，因为查询中没有包含"John Doe"。
+     * 查询压缩涉及获取用户的查询和之前的对话，然后要求LLM
+     * 将其"压缩"成一个独立的查询。
+     * LLM应生成类似"John Doe是什么时候出生的？"的查询。
+     * 这种方法会增加一些延迟和成本，但显著提高了RAG过程的质量。
+     * 值得注意的是，用于压缩的LLM不必与用于对话的LLM相同。
+     * 例如，你可以使用专门为摘要训练的小型本地模型。
      */
 
     public static void main(String[] args) {
 
         Assistant assistant = createAssistant("documents/biography-of-john-doe.txt");
 
-        // First, ask "What is the legacy of John Doe?"
-        // Then, ask "When was he born?"
-        // Now, review the logs:
-        // The first query was not compressed as there was no preceding context to compress.
-        // The second query, however, was compressed into something like "When was John Doe born?"
+        // 首先，问"John Doe的遗产是什么？"
+        // 然后，问"他什么时候出生的？"
+        // 现在，查看日志：
+        // 第一个查询没有被压缩，因为没有前面的上下文可供压缩。
+        // 第二个查询则被压缩成了类似"John Doe是什么时候出生的？"的内容。
         startConversationWith(assistant);
     }
 
@@ -85,9 +84,9 @@ public class _01_Advanced_RAG_with_Query_Compression_Example {
                 .modelName(GPT_4_O_MINI)
                 .build();
 
-        // We will create a CompressingQueryTransformer, which is responsible for compressing
-        // the user's query and the preceding conversation into a single, stand-alone query.
-        // This should significantly improve the quality of the retrieval process.
+        // 我们将创建一个CompressingQueryTransformer，负责将
+        // 用户的查询和之前的对话压缩成一个独立的查询。
+        // 这将显著提高检索过程的质量。
         QueryTransformer queryTransformer = new CompressingQueryTransformer(chatModel);
 
         ContentRetriever contentRetriever = EmbeddingStoreContentRetriever.builder()
@@ -97,9 +96,9 @@ public class _01_Advanced_RAG_with_Query_Compression_Example {
                 .minScore(0.6)
                 .build();
 
-        // The RetrievalAugmentor serves as the entry point into the RAG flow in LangChain4j.
-        // It can be configured to customize the RAG behavior according to your requirements.
-        // In subsequent examples, we will explore more customizations.
+        // RetrievalAugmentor是LangChain4j中RAG流程的入口点。
+        // 可以根据需要配置它以自定义RAG行为。
+        // 在后续示例中，我们将探索更多自定义选项。
         RetrievalAugmentor retrievalAugmentor = DefaultRetrievalAugmentor.builder()
                 .queryTransformer(queryTransformer)
                 .contentRetriever(contentRetriever)

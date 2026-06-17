@@ -36,39 +36,38 @@ import static shared.Utils.*;
 public class _02_Advanced_RAG_with_Query_Routing_Example {
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
      * <p>
-     * Advanced RAG in LangChain4j is described here: https://github.com/langchain4j/langchain4j/pull/538
+     * LangChain4j中的高级RAG描述见：https://github.com/langchain4j/langchain4j/pull/538
      * <p>
-     * This example showcases the implementation of a more advanced RAG application
-     * using a technique known as "query routing".
+     * 此示例展示了使用一种称为"查询路由"的技术实现更高级的RAG应用程序。
      * <p>
-     * Often, private data is spread across multiple sources and formats.
-     * This might include internal company documentation on Confluence, your project's code in a Git repository,
-     * a relational database with user data, or a search engine with the products you sell, among others.
-     * In a RAG flow that utilizes data from multiple sources, you will likely have multiple
-     * {@link EmbeddingStore}s or {@link ContentRetriever}s.
-     * While you could route each user query to all available {@link ContentRetriever}s,
-     * this approach might be inefficient and counterproductive.
+     * 通常，私有数据分布在多个来源和格式中。
+     * 这可能包括Confluence上的内部公司文档、Git仓库中的项目代码、
+     * 包含用户数据的关系型数据库，或者包含你所销售产品的搜索引擎等。
+     * 在使用来自多个来源的数据的RAG流程中，你可能会有多个
+     * {@link EmbeddingStore}或{@link ContentRetriever}。
+     * 虽然你可以将每个用户查询路由到所有可用的{@link ContentRetriever}，
+     * 但这种方法可能效率低下且适得其反。
      * <p>
-     * "Query routing" is the solution to this challenge. It involves directing a query to the most appropriate
-     * {@link ContentRetriever} (or several). Routing can be implemented in various ways:
-     * - Using rules (e.g., depending on the user's privileges, location, etc.).
-     * - Using keywords (e.g., if a query contains words X1, X2, X3, route it to {@link ContentRetriever} X, etc.).
-     * - Using semantic similarity (see EmbeddingModelTextClassifierExample in this repository).
-     * - Using an LLM to make a routing decision.
+     * "查询路由"是解决这一挑战的方案。它涉及将查询定向到最合适的
+     * {@link ContentRetriever}（或几个）。路由可以通过多种方式实现：
+     * - 使用规则（例如，取决于用户权限、位置等）。
+     * - 使用关键词（例如，如果查询包含词X1、X2、X3，则路由到{@link ContentRetriever} X等）。
+     * - 使用语义相似度（参见本仓库中的EmbeddingModelTextClassifierExample）。
+     * - 使用LLM做出路由决策。
      * <p>
-     * For scenarios 1, 2, and 3, you can implement a custom {@link QueryRouter}.
-     * For scenario 4, this example will demonstrate how to use a {@link LanguageModelQueryRouter}.
+     * 对于场景1、2和3，你可以实现自定义的{@link QueryRouter}。
+     * 对于场景4，此示例将演示如何使用{@link LanguageModelQueryRouter}。
      */
 
     public static void main(String[] args) {
 
         Assistant assistant = createAssistant();
 
-        // First, ask "What is the legacy of John Doe?"
-        // Then, ask "Can I cancel my reservation?"
-        // Now, see the logs to observe how the queries are routed to different retrievers.
+        // 首先，问"John Doe的遗产是什么？"
+        // 然后，问"我可以取消预订吗？"
+        // 现在，查看日志以观察查询如何被路由到不同的检索器。
         startConversationWith(assistant);
     }
 
@@ -76,7 +75,7 @@ public class _02_Advanced_RAG_with_Query_Routing_Example {
 
         EmbeddingModel embeddingModel = new BgeSmallEnV15QuantizedEmbeddingModel();
 
-        // Let's create a separate embedding store specifically for biographies.
+        // 为传记创建一个单独的嵌入存储。
         EmbeddingStore<TextSegment> biographyEmbeddingStore =
                 embed(toPath("documents/biography-of-john-doe.txt"), embeddingModel);
         ContentRetriever biographyContentRetriever = EmbeddingStoreContentRetriever.builder()
@@ -86,7 +85,7 @@ public class _02_Advanced_RAG_with_Query_Routing_Example {
                 .minScore(0.6)
                 .build();
 
-        // Additionally, let's create a separate embedding store dedicated to terms of use.
+        // 另外，创建一个专门用于使用条款的嵌入存储。
         EmbeddingStore<TextSegment> termsOfUseEmbeddingStore =
                 embed(toPath("documents/miles-of-smiles-terms-of-use.txt"), embeddingModel);
         ContentRetriever termsOfUseContentRetriever = EmbeddingStoreContentRetriever.builder()
@@ -101,7 +100,7 @@ public class _02_Advanced_RAG_with_Query_Routing_Example {
                 .modelName(GPT_4_O_MINI)
                 .build();
 
-        // Let's create a query router.
+        // 创建一个查询路由器。
         Map<ContentRetriever, String> retrieverToDescription = new HashMap<>();
         retrieverToDescription.put(biographyContentRetriever, "biography of John Doe");
         retrieverToDescription.put(termsOfUseContentRetriever, "terms of use of car rental company");

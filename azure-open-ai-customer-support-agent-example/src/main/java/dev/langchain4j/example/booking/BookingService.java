@@ -10,7 +10,7 @@ public class BookingService {
     public Booking getBookingDetails(String bookingNumber, String customerName, String customerSurname) {
         ensureExists(bookingNumber, customerName, customerSurname);
 
-        // Imitating retrieval from DB
+        // 模拟从数据库检索
         LocalDate bookingFrom = LocalDate.now().plusDays(1);
         LocalDate bookingTo = LocalDate.now().plusDays(3);
         Customer customer = new Customer(customerName, customerSurname);
@@ -20,12 +20,12 @@ public class BookingService {
     public void cancelBooking(String bookingNumber, String customerName, String customerSurname) {
         ensureExists(bookingNumber, customerName, customerSurname);
 
-        // Imitating cancellation
+        // 模拟取消操作
         throw new BookingCannotBeCancelledException(bookingNumber);
     }
 
     private void ensureExists(String bookingNumber, String customerName, String customerSurname) {
-        // Imitating check
+        // 模拟检查操作
         if (!(bookingNumber.equals("123-456")
                 && customerName.equals("Klaus")
                 && customerSurname.equals("Heisler"))) {

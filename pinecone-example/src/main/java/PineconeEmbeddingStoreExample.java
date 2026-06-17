@@ -36,7 +36,7 @@ public class PineconeEmbeddingStoreExample {
         Embedding embedding2 = embeddingModel.embed(segment2).content();
         embeddingStore.add(embedding2, segment2);
 
-        Thread.sleep(5_000); // it takes some time for Pinecone to persist
+        Thread.sleep(5_000); // Pinecone 持久化需要一些时间
 
         Embedding queryEmbedding = embeddingModel.embed("What is your favourite sport?").content();
         EmbeddingSearchRequest searchRequest = EmbeddingSearchRequest.builder()

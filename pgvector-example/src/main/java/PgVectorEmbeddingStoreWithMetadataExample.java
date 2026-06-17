@@ -45,7 +45,7 @@ public class PgVectorEmbeddingStoreWithMetadataExample {
 
             Embedding queryEmbedding = embeddingModel.embed("What is your favourite sport?").content();
 
-            // search for user 1
+            // 搜索用户 1
 
             Filter onlyForUser1 = metadataKey("userId").isEqualTo("1");
 
@@ -60,7 +60,7 @@ public class PgVectorEmbeddingStoreWithMetadataExample {
             System.out.println(embeddingMatch1.score());
             System.out.println(embeddingMatch1.embedded().text());
 
-            // search for user 2
+            // 搜索用户 2
 
             Filter onlyForUser2 = metadataKey("userId").isEqualTo("2");
 

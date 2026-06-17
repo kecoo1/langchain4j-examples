@@ -13,7 +13,7 @@ import static java.util.stream.Collectors.toSet;
 import static org.assertj.core.util.IterableUtil.isNullOrEmpty;
 
 /**
- * Custom AssertJ assertions for {@link Result} class.
+ * {@link Result} 类的自定义 AssertJ 断言。
  */
 public class ResultAssert extends AbstractAssert<ResultAssert, Result<?>> {
 

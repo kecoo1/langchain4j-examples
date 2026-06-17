@@ -28,7 +28,7 @@ public class Neo4jEmbeddingStoreExample {
             searchEmbeddingsWithAddAllAndSingleMaxResult();
             searchEmbeddingsWithAddAllWithMetadataMaxResultsAndMinScore();
             
-            // custom embeddingStore
+            // 自定义嵌入存储
             Neo4jEmbeddingStore customEmbeddingStore = Neo4jEmbeddingStore.builder()
                     .withBasicAuth(neo4j.getBoltUrl(), "neo4j", neo4j.getAdminPassword())
                     .dimension(embeddingModel.dimension())

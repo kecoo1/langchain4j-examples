@@ -10,7 +10,7 @@ import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_O_MINI;
 public class ServiceWithMemoryForEachUserExample {
 
     /**
-     * See also {@link ServiceWithPersistentMemoryForEachUserExample}.
+     * 另请参阅 {@link ServiceWithPersistentMemoryForEachUserExample}。
      */
 
     interface Assistant {
@@ -31,15 +31,15 @@ public class ServiceWithMemoryForEachUserExample {
                 .build();
 
         System.out.println(assistant.chat(1, "Hello, my name is Klaus"));
-        // Hi Klaus! How can I assist you today?
+        // 嗨 Klaus！我今天能帮你什么？
 
         System.out.println(assistant.chat(2, "Hello, my name is Francine"));
-        // Hello Francine! How can I assist you today?
+        // 你好 Francine！我今天能帮你什么？
 
         System.out.println(assistant.chat(1, "What is my name?"));
-        // Your name is Klaus.
+        // 你的名字是 Klaus。
 
         System.out.println(assistant.chat(2, "What is my name?"));
-        // Your name is Francine.
+        // 你的名字是 Francine。
     }
 }

@@ -10,23 +10,23 @@ import io.helidon.service.registry.Service;
 import dev.langchain4j.agent.tool.Tool;
 
 /**
- * A service for managing and processing customer orders.
+ * 用于管理和处理客户订单的服务。
  *
- * This service contains callback functions designed to be invoked by a Language Learning Model (LLM).
- * It provides functionality to save orders, log order details, and generate a unique order ID for tracking.
+ * 该服务包含供语言学习模型（LLM）调用的回调函数。
+ * 它提供保存订单、记录订单详情和生成用于跟踪的唯一订单ID的功能。
  */
 @Service.Singleton
 public class OrderService {
     private static final Logger LOGGER = Logger.getLogger(OrderService.class.getName());
 
     /**
-     * Saves a new order and returns its unique order ID.
+     * 保存新订单并返回唯一的订单ID。
      *
-     * This method logs the order details and generates a unique identifier for tracking. It is designed
-     * to be called by an LLM.
+     * 该方法记录订单详情并生成用于跟踪的唯一标识符。
+     * 设计为由LLM调用。
      *
-     * @param orderItems a map where each key is a menu item name and the corresponding value is its price
-     * @return a newly generated unique order ID
+     * @param orderItems 键为菜单项名称、对应值为价格的映射
+     * @return 新生成的唯一订单ID
      */
     @Tool("Saves the order represented by a map there key is a menu item name and value is its price. Returns new order id.")
     public String saveOrder(Map<String, BigDecimal> orderItems) {

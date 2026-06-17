@@ -21,8 +21,8 @@ import static org.mockito.Mockito.*;
 class VertexAiGeminiChatModelTest {
 
     /**
-     * 1. Enable Vertex AI in Google Cloud Console
-     * 2. Set your own project and location below
+     * 1. 在 Google Cloud Console 中启用 Vertex AI
+     * 2. 在下方设置你自己的项目和位置
      */
     private static final String PROJECT = "langchain4j";
     private static final String LOCATION = "us-central1";

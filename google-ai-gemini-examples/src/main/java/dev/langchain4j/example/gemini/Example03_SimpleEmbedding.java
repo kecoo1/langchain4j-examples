@@ -5,18 +5,18 @@ import dev.langchain4j.model.googleai.GoogleAiEmbeddingModel;
 import dev.langchain4j.model.output.Response;
 
 /**
- * Demonstrates generating embeddings with Google AI Gemini.
+ * 演示使用 Google AI Gemini 生成嵌入向量。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Create a {@link GoogleAiEmbeddingModel}</li>
- *   <li>Generate an embedding vector from text</li>
- *   <li>Access embedding dimensions and values</li>
+ *   <li>创建 {@link GoogleAiEmbeddingModel}</li>
+ *   <li>从文本生成嵌入向量</li>
+ *   <li>访问嵌入向量的维度和值</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  *
- * <p>Learn <a href="https://ai.google.dev/gemini-api/docs/embeddings>more</a></p>
+ * <p>了解更多 <a href="https://ai.google.dev/gemini-api/docs/embeddings>信息</a></p>
  */
 public class Example03_SimpleEmbedding {
 

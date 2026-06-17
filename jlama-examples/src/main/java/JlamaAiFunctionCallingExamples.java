@@ -23,7 +23,7 @@ public class JlamaAiFunctionCallingExamples {
 
         static ChatModel mistralAiModel = JlamaChatModel.builder()
                 .modelName("tjake/Mistral-7B-Instruct-v0.3-JQ4")
-                .temperature(0.0f) //Force same output every run
+                .temperature(0.0f) //强制每次运行输出相同
                 .build();
 
         interface Assistant {
@@ -36,23 +36,23 @@ public class JlamaAiFunctionCallingExamples {
         }
 
         public static void main(String[] args) {
-            // STEP 1: User specify tools and query
-            // User define all the necessary tools to be used in the chat
-            // This example uses the Payment_Transaction_Tool who define two functions as our two tools
+            // 步骤 1: 用户指定工具和查询
+            // 用户定义聊天中所需的所有工具
+            // 此示例使用 Payment_Transaction_Tool，其中定义了两个函数作为我们的两个工具
             Payment_Transaction_Tool paymentTool = Payment_Transaction_Tool.build();
-            // User define the query to be used in the chat
+            // 用户定义聊天中使用的查询
             String userMessage = "What is the status and the payment date of transaction T1005?";
 
-            // STEP 2: User asks the agent and AiServices call to the functions
+            // 步骤 2: 用户向 agent 提问，AiServices 调用函数
             Assistant agent = AiServices.builder(Assistant.class)
                     .chatModel(mistralAiModel)
                     .tools(paymentTool)
                     .chatMemory(MessageWindowChatMemory.withMaxMessages(10))
                     .build();
 
-            // STEP 3: User gets the final response from the agent
+            // 步骤 3: 用户从 agent 获取最终响应
             String answer = agent.chat(userMessage);
-            System.out.println(answer); //According to the payment transaction tool, the payment status of transaction T1005 is Pending and the payment date is 2021-10-08.
+            System.out.println(answer); //根据支付交易工具，交易 T1005 的支付状态为 Pending，支付日期为 2021-10-08。
         }
 
     }
@@ -62,14 +62,14 @@ public class JlamaAiFunctionCallingExamples {
             return new Payment_Transaction_Tool();
         }
 
-        // Tool to be executed by mistral model to get payment status
-        @Tool("Get payment status of a transaction") // function description
+        // 由 mistral 模型执行以获取支付状态的工具
+        @Tool("Get payment status of a transaction") // 函数描述
         static String retrievePaymentStatus(@P("Transaction id to search payment data") String transactionId) {
            return getPaymentDataField(transactionId, "payment_status");
         }
 
-        // Tool to be executed by mistral model to get payment date
-        @Tool("Get payment date of a transaction") // function description
+        // 由 mistral 模型执行以获取支付日期的工具
+        @Tool("Get payment date of a transaction") // 函数描述
         static String retrievePaymentDate(@P("Transaction id to search payment data") String transactionId) {
             return getPaymentDataField(transactionId, "payment_date");
         }

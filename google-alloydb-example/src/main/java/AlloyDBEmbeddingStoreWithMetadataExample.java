@@ -25,7 +25,7 @@ public class AlloyDBEmbeddingStoreWithMetadataExample {
         public static void main(String[] args) {
 
                 EmbeddingModel embeddingModel = new AllMiniLmL6V2EmbeddingModel();
-                // Create connection pool
+                // 创建连接池
                 AlloyDBEngine engine = new AlloyDBEngine.Builder()
                                 .projectId(System.getenv("ALLOYDB_PROJECT_ID"))
                                 .region(System.getenv("ALLOYDB_REGION"))
@@ -36,7 +36,7 @@ public class AlloyDBEmbeddingStoreWithMetadataExample {
                                 .password(System.getenv("ALLOYDB_PASSWORD")).ipType("public")
                                 .build();
 
-                // Create embedding store table with metadata columns
+                // 创建包含元数据列的嵌入存储表
                 List<MetadataColumn> metadataColumns = new ArrayList<>();
                 metadataColumns.add(new MetadataColumn("userId", "uuid", true));
                 EmbeddingStoreConfig embeddingStoreConfig =
@@ -47,7 +47,7 @@ public class AlloyDBEmbeddingStoreWithMetadataExample {
 
                 engine.initVectorStoreTable(embeddingStoreConfig);
 
-                // Initialize embedding store to use metadata columns
+                // 初始化嵌入存储以使用元数据列
                 List<String> metaColumnNames = metadataColumns.stream().map(MetadataColumn::getName)
                                 .collect(Collectors.toList());
 
@@ -55,7 +55,7 @@ public class AlloyDBEmbeddingStoreWithMetadataExample {
                                 new AlloyDBEmbeddingStore.Builder(engine, TABLE_NAME)
                                                 .metadataColumns(metaColumnNames).build();
 
-                // Add entries to embedding store
+                // 向嵌入存储中添加条目
                 Metadata metadata1 = new Metadata();
                 UUID user1 = UUID.randomUUID();
                 metadata1.put("userId", user1);
@@ -71,7 +71,7 @@ public class AlloyDBEmbeddingStoreWithMetadataExample {
                 Embedding embedding2 = embeddingModel.embed(segment2).content();
                 embeddingStore.add(embedding2, segment2);
 
-                // Search embedding store
+                // 搜索嵌入存储
                 Embedding queryEmbedding =
                                 embeddingModel.embed("What is your favorite animal?").content();
                 EmbeddingSearchRequest searchRequest = EmbeddingSearchRequest.builder()
@@ -84,7 +84,7 @@ public class AlloyDBEmbeddingStoreWithMetadataExample {
                 System.out.println(embeddingMatch.score());
                 System.out.println(embeddingMatch.embedded().text());
 
-                // Search embedding store with filter
+                // 使用过滤器搜索嵌入存储
                 Filter onlyForUser1 = metadataKey("userId").isEqualTo(user1);
 
                 EmbeddingSearchRequest embeddingSearchRequest1 = EmbeddingSearchRequest.builder()

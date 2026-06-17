@@ -37,11 +37,11 @@ public class InMemoryEmbeddingStoreExample {
         System.out.println(embeddingMatch.score()); // 0.8144288515898701
         System.out.println(embeddingMatch.embedded().text()); // I like football.
 
-        // In-memory embedding store can be serialized and deserialized to/from JSON
+        // 内存 embedding 存储可以序列化和反序列化为 JSON
         // String serializedStore = embeddingStore.serializeToJson();
         // InMemoryEmbeddingStore<TextSegment> deserializedStore = InMemoryEmbeddingStore.fromJson(serializedStore);
 
-        // In-memory embedding store can be serialized and deserialized to/from file
+        // 内存 embedding 存储可以序列化和反序列化为文件
         // String filePath = "/home/me/embedding.store";
         // embeddingStore.serializeToFile(filePath);
         // InMemoryEmbeddingStore<TextSegment> deserializedStore = InMemoryEmbeddingStore.fromFile(filePath);

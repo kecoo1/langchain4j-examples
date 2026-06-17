@@ -11,20 +11,20 @@ import java.util.concurrent.TimeoutException;
 import static java.util.concurrent.TimeUnit.SECONDS;
 
 /**
- * Demonstrates streaming chat responses with Google AI Gemini.
+ * 演示使用 Google AI Gemini 的流式聊天响应。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Create a {@link GoogleAiGeminiStreamingChatModel}</li>
- *   <li>Receive tokens as they are generated in real-time</li>
- *   <li>Handle completion and error callbacks</li>
+ *   <li>创建 {@link GoogleAiGeminiStreamingChatModel}</li>
+ *   <li>实时接收生成的令牌</li>
+ *   <li>处理完成和错误回调</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  */
 public class Example02_StreamingChat {
      static class WaitingChatResponseHandler implements StreamingChatResponseHandler {
-        // Future used to wait for a response
+        // 用于等待响应的 Future
         private final CompletableFuture<ChatResponse> futureResponse = new CompletableFuture<>();
 
         @Override
@@ -53,14 +53,14 @@ public class Example02_StreamingChat {
                 .modelName("gemini-2.5-flash-lite")
                 .build();
 
-        // Set up the handler - what to do when messages are received.
+        // 设置处理器 - 定义收到消息时的行为。
         var handler = new WaitingChatResponseHandler();
 
-        // Send the chat request. This will start calling onPartialResponse as tokens are returned from Gemini. And
-        // later calls onCompleteResponse - with the entire message - once Gemini is finished.
+        // 发送聊天请求。当 Gemini 返回令牌时，将开始调用 onPartialResponse，
+        // 然后在 Gemini 完成后调用 onCompleteResponse（包含完整消息）。
         model.chat("Explain quantum computing in simple terms", handler);
 
-        // Wait for the future to complete or 60 seconds, whatever comes first.
+        // 等待 Future 完成或 60 秒超时，以先到者为准。
         handler.futureResponse.get(60, SECONDS);
     }
 }

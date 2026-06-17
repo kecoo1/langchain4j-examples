@@ -32,7 +32,7 @@ public class OpenAiChatModelExamples {
         public static void main(String[] args) {
 
             ChatModel chatModel = OpenAiChatModel.builder()
-                    .apiKey(ApiKeys.OPENAI_API_KEY) // Please use your own OpenAI API key
+                    .apiKey(ApiKeys.OPENAI_API_KEY) // 请使用您自己的 OpenAI API 密钥
                     .modelName(GPT_4_O_MINI)
                     .maxTokens(50)
                     .build();
@@ -56,7 +56,7 @@ public class OpenAiChatModelExamples {
                     .modelName("gpt-4o")
                     .temperature(0.7)
                     .maxOutputTokens(100)
-                    // there are many more common parameters, see ChatRequestParameters for more info
+                    // 还有更多通用参数，详情请参阅 ChatRequestParameters
                     .build();
 
             ChatModel chatModel = OpenAiChatModel.builder()
@@ -73,7 +73,7 @@ public class OpenAiChatModelExamples {
 
             ChatRequest chatRequest = ChatRequest.builder()
                     .messages(UserMessage.from("Tell me a funny story about Java"))
-                    .parameters(parameters) // merges with and overrides default parameters
+                    .parameters(parameters) // 与默认参数合并并覆盖之
                     .build();
 
             ChatResponse chatResponse = chatModel.chat(chatRequest);
@@ -87,11 +87,11 @@ public class OpenAiChatModelExamples {
         public static void main(String[] args) {
 
             OpenAiChatRequestParameters defaultParameters = OpenAiChatRequestParameters.builder()
-                    .seed(12345) // OpenAI-specific parameter
-                    // there are many more OpenAI-specific parameters, see OpenAiChatRequestParameters for more info
-                    .modelName("gpt-4o") // common parameter
-                    .temperature(0.7) // common parameter
-                    .maxOutputTokens(100) // common parameter
+                    .seed(12345) // OpenAI 特有参数
+                    // 还有更多 OpenAI 特有参数，详情请参阅 OpenAiChatRequestParameters
+                    .modelName("gpt-4o") // 通用参数
+                    .temperature(0.7) // 通用参数
+                    .maxOutputTokens(100) // 通用参数
                     .build();
 
             ChatModel chatModel = OpenAiChatModel.builder()
@@ -101,15 +101,15 @@ public class OpenAiChatModelExamples {
                     .build();
 
             OpenAiChatRequestParameters parameters = OpenAiChatRequestParameters.builder()
-                    .seed(67890) // OpenAI-specific parameter
-                    .modelName("gpt-4o-mini") // common parameter
-                    .temperature(1.0) // common parameter
-                    .maxOutputTokens(50) // common parameter
+                    .seed(67890) // OpenAI 特有参数
+                    .modelName("gpt-4o-mini") // 通用参数
+                    .temperature(1.0) // 通用参数
+                    .maxOutputTokens(50) // 通用参数
                     .build();
 
             ChatRequest chatRequest = ChatRequest.builder()
                     .messages(UserMessage.from("Tell me a funny story about Java"))
-                    .parameters(parameters) // merges with and overrides default parameters
+                    .parameters(parameters) // 与默认参数合并并覆盖之
                     .build();
 
             ChatResponse chatResponse = chatModel.chat(chatRequest);

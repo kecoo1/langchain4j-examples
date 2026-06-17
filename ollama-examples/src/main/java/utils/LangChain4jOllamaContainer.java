@@ -27,9 +27,9 @@ public class LangChain4jOllamaContainer extends OllamaContainer {
     protected void containerIsStarted(InspectContainerResponse containerInfo) {
         if (this.model != null) {
             try {
-                log.info("Start pulling the '{}' model ... would take several minutes ...", this.model);
+                log.info("开始拉取 '{}' 模型...这需要几分钟...", this.model);
                 ExecResult r = execInContainer("ollama", "pull", this.model);
-                log.info("Model pulling competed! {}", r);
+                log.info("模型拉取完成！{}", r);
             } catch (IOException | InterruptedException e) {
                 throw new RuntimeException("Error pulling model", e);
             }

@@ -139,7 +139,7 @@ public class OtherServiceExamples {
         static class Person {
 
             @Description("first name of a person")
-            // you can add an optional description to help an LLM have a better understanding
+            // 你可以添加可选的描述来帮助 LLM 更好地理解
             private String firstName;
             private String lastName;
             private LocalDate birthDate;
@@ -165,12 +165,12 @@ public class OtherServiceExamples {
             ChatModel chatModel = OpenAiChatModel.builder()
                     .apiKey(ApiKeys.OPENAI_API_KEY)
                     .modelName(GPT_4_O_MINI)
-                    // When extracting POJOs with the LLM that supports the "json mode" feature
-                    // (e.g., OpenAI, Azure OpenAI, Vertex AI Gemini, Ollama, etc.),
-                    // it is advisable to enable it (json mode) to get more reliable results.
-                    // When using this feature, LLM will be forced to output a valid JSON.
+                    // 当使用支持 "json mode" 功能的 LLM 提取 POJO 时
+                    // （例如 OpenAI、Azure OpenAI、Vertex AI Gemini、Ollama 等），
+                    // 建议启用 json mode 以获得更可靠的结果。
+                    // 使用此功能时，LLM 将被强制输出有效的 JSON。
                     .responseFormat("json_schema")
-                    .strictJsonSchema(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-json-mode
+                    .strictJsonSchema(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-json-mode（JSON 模式的结构化输出）
                     .logRequests(true)
                     .logResponses(true)
                     .build();
@@ -234,12 +234,12 @@ public class OtherServiceExamples {
             ChatModel chatModel = OpenAiChatModel.builder()
                     .apiKey(ApiKeys.OPENAI_API_KEY)
                     .modelName(GPT_4_O_MINI)
-                    // When extracting POJOs with the LLM that supports the "json mode" feature
-                    // (e.g., OpenAI, Azure OpenAI, Vertex AI Gemini, Ollama, etc.),
-                    // it is advisable to enable it (json mode) to get more reliable results.
-                    // When using this feature, LLM will be forced to output a valid JSON.
+                    // 当使用支持 "json mode" 功能的 LLM 提取 POJO 时
+                    // （例如 OpenAI、Azure OpenAI、Vertex AI Gemini、Ollama 等），
+                    // 建议启用 json mode 以获得更可靠的结果。
+                    // 使用此功能时，LLM 将被强制输出有效的 JSON。
                     .responseFormat("json_schema")
-                    .strictJsonSchema(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-json-mode
+                    .strictJsonSchema(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-json-mode（JSON 模式的结构化输出）
                     .logRequests(true)
                     .logResponses(true)
                     .build();

@@ -48,7 +48,7 @@ public class CouchbaseEmbeddingSearchExample {
             Embedding embedding2 = embeddingModel.embed(segment2).content();
             embeddingStore.add(embedding2, segment2);
 
-            Thread.sleep(1000); // to be sure that embeddings were persisted
+            Thread.sleep(1000); // 确保嵌入向量已持久化
 
             Embedding queryEmbedding = embeddingModel.embed("What is your favourite sport?").content();
             EmbeddingSearchRequest embeddingSearchRequest = EmbeddingSearchRequest.builder()

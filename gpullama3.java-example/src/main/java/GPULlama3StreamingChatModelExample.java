@@ -11,18 +11,18 @@ import java.util.concurrent.CompletableFuture;
 public class GPULlama3StreamingChatModelExample {
 
     public static void main(String[] args) {
-        // Read path to your *local* model files.
+        // 读取您的*本地*模型文件的路径。
         String localLLMsPath = System.getenv("LOCAL_LLMS_PATH");
 
-        // Check if the environment variable is set
+        // 检查环境变量是否已设置
         if (localLLMsPath == null || localLLMsPath.isEmpty()) {
             System.err.println("Error: LOCAL_LLMS_PATH environment variable is not set.");
             System.err.println("Please set this environment variable to the directory containing your local model files.");
             System.exit(1);
         }
 
-        // Change this model file name to choose any of your *local* model files.
-        // Supports Mistral, Llama3, Phi-3, Qwen2.5 and Qwen3 in gguf format.
+        // 更改此模型文件名以选择任意*本地*模型文件。
+        // 支持 gguf 格式的 Mistral、Llama3、Phi-3、Qwen2.5 和 Qwen3。
         String modelFile = "beehive-llama-3.2-1b-instruct-fp16.gguf";
         Path modelPath = Path.of(localLLMsPath, modelFile);
 
@@ -43,7 +43,7 @@ public class GPULlama3StreamingChatModelExample {
                 .build();
 
         GPULlama3StreamingChatModel model = GPULlama3StreamingChatModel.builder()
-                .onGPU(Boolean.TRUE) // if false, runs on CPU though a lightweight implementation of llama3.java
+                .onGPU(Boolean.TRUE) // 如果为 false，则通过轻量级 llama3.java 实现在 CPU 上运行
                 .modelPath(modelPath)
                 .build();
         // @formatter:on

@@ -39,27 +39,27 @@ public class CustomerSupportAgentConfiguration {
 
     @Bean
     EmbeddingModel embeddingModel() {
-        // Not the best embedding model, but good enough for this demo
+        // 虽然不是最好的嵌入模型，但足以用于此演示
         return new AllMiniLmL6V2EmbeddingModel();
     }
 
     @Bean
     EmbeddingStore<TextSegment> embeddingStore(EmbeddingModel embeddingModel, ResourceLoader resourceLoader, TokenCountEstimator tokenizer) throws IOException {
 
-        // Normally, you would already have your embedding store filled with your data.
-        // However, for the purpose of this demonstration, we will:
+        // 通常情况下，您的嵌入存储中应该已经填充了数据。
+        // 但出于演示目的，我们将：
 
-        // 1. Create an in-memory embedding store
+        // 1. 创建一个内存中的嵌入存储
         EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
 
-        // 2. Load an example document ("Miles of Smiles" terms of use)
+        // 2. 加载一个示例文档（"Miles of Smiles" 使用条款）
         Resource resource = resourceLoader.getResource("classpath:miles-of-smiles-terms-of-use.txt");
         Document document = loadDocument(resource.getFile().toPath(), new TextDocumentParser());
 
-        // 3. Split the document into segments 100 tokens each
-        // 4. Convert segments into embeddings
-        // 5. Store embeddings into embedding store
-        // All this can be done manually, but we will use EmbeddingStoreIngestor to automate this:
+        // 3. 将文档分割为每段 100 个 token 的片段
+        // 4. 将片段转换为嵌入向量
+        // 5. 将嵌入向量存储到嵌入存储中
+        // 所有这些都可以手动完成，但我们将使用 EmbeddingStoreIngestor 来自动化此过程：
         DocumentSplitter documentSplitter = DocumentSplitters.recursive(100, 0, tokenizer);
         EmbeddingStoreIngestor ingestor = EmbeddingStoreIngestor.builder()
                 .documentSplitter(documentSplitter)
@@ -74,10 +74,10 @@ public class CustomerSupportAgentConfiguration {
     @Bean
     ContentRetriever contentRetriever(EmbeddingStore<TextSegment> embeddingStore, EmbeddingModel embeddingModel) {
 
-        // You will need to adjust these parameters to find the optimal setting,
-        // which will depend on multiple factors, for example:
-        // - The nature of your data
-        // - The embedding model you are using
+        // 您需要调整这些参数以找到最优设置，
+        // 这取决于多个因素，例如：
+        // - 数据的性质
+        // - 您使用的嵌入模型
         int maxResults = 1;
         double minScore = 0.6;
 

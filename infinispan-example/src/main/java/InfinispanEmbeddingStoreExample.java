@@ -29,7 +29,7 @@ public class InfinispanEmbeddingStoreExample {
                 .authentication()
                 .username(DEFAULT_USERNAME)
                 .password(DEFAULT_PASSWORD);
-        // just to avoid docker 4 mac issues, don't use in production!!
+        // 仅用于避免 docker 4 mac 问题，请勿在生产环境使用！！
         builder.clientIntelligence(ClientIntelligence.BASIC);
 
         EmbeddingStore<TextSegment> embeddingStore = InfinispanEmbeddingStore.builder()

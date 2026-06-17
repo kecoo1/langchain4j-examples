@@ -4,15 +4,15 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 
 /**
- * A simple example demonstrating basic chat functionality with Google AI Gemini.
+ * 一个简单的示例，演示使用 Google AI Gemini 的基本聊天功能。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Create a {@link GoogleAiGeminiChatModel} using the builder pattern</li>
- *   <li>Send a simple text message and receive a response</li>
+ *   <li>使用构建器模式创建 {@link GoogleAiGeminiChatModel}</li>
+ *   <li>发送简单的文本消息并接收响应</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set or by other means to get the API key.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量或通过其他方式获取 API 密钥。
  */
 public class Example01_SimpleChat {
     public static void main(String[] args) {

@@ -20,11 +20,10 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 /**
- * A simple ingestor that populates the embedding store with menu items.
+ * 一个简单的数据导入器，用于将菜单项填充到嵌入存储中。
  *
- * This service reads menu items from a JSON file, converts them into text-based
- * representations, generates embeddings using an {@link EmbeddingModel}, and
- * stores them in the specified {@link EmbeddingStore}.
+ * 该服务从JSON文件中读取菜单项，将其转换为基于文本的表示形式，
+ * 使用{@link EmbeddingModel}生成嵌入向量，并将其存储到指定的{@link EmbeddingStore}中。
  */
 @ApplicationScoped
 public class MenuItemsIngestor {
@@ -35,11 +34,11 @@ public class MenuItemsIngestor {
     private final EmbeddingStore<TextSegment> embeddingStore;
 
     /**
-     * Constructs a {@code MenuItemsIngestor} instance.
+     * 构造一个{@code MenuItemsIngestor}实例。
      *
-     * @param embeddingStore    the embedding store where generated embeddings are stored
-     * @param embeddingModel    the embedding model used for generating embeddings
-     * @param menuItemsService  the service for retrieving menu items from a JSON file
+     * @param embeddingStore    存储生成的嵌入向量的嵌入存储
+     * @param embeddingModel    用于生成嵌入向量的嵌入模型
+     * @param menuItemsService  用于从JSON文件获取菜单项的服务
      */
     @Inject
     public MenuItemsIngestor(MenuItemsService menuItemsService,
@@ -51,9 +50,9 @@ public class MenuItemsIngestor {
     }
 
     /**
-     * Produces the embedding model used for generating embeddings.
+     * 生产用于生成嵌入向量的嵌入模型。
      *
-     * @return a new instance of {@link AllMiniLmL6V2EmbeddingModel}
+     * @return {@link AllMiniLmL6V2EmbeddingModel}的新实例
      */
     @Produces
     @ApplicationScoped
@@ -62,9 +61,9 @@ public class MenuItemsIngestor {
     }
 
     /**
-     * Produces the embedding store where embeddings are stored.
+     * 生产存储嵌入向量的嵌入存储。
      *
-     * @return an instance of {@link InMemoryEmbeddingStore}
+     * @return {@link InMemoryEmbeddingStore}的实例
      */
     @Produces
     @ApplicationScoped
@@ -74,42 +73,40 @@ public class MenuItemsIngestor {
     }
 
     /**
-     * Initializes the embedding store by processing menu items.
+     * 通过处理菜单项来初始化嵌入存储。
      *
-     * This method is triggered automatically after the CDI {@link ApplicationScoped} context
-     * is fully initialized. It retrieves menu items from the configured source, converts them
-     * into text representations, generates embeddings using the provided {@link EmbeddingModel},
-     * and stores them in the {@link EmbeddingStore}.
+     * 该方法在CDI {@link ApplicationScoped}上下文完全初始化后自动触发。
+     * 它从配置的源获取菜单项，将其转换为文本表示形式，
+     * 使用提供的{@link EmbeddingModel}生成嵌入向量，并将其存储到{@link EmbeddingStore}中。
      *
-     * @param initEvent an initialization event indicating that the {@link ApplicationScoped}
-     *                  context has been fully initialized (not used in the method)
+     * @param initEvent 表示{@link ApplicationScoped}上下文已完全初始化的事件（方法中未使用）
      */
     public void ingest(@Observes @Initialized(ApplicationScoped.class) Object initEvent) {
-        // Create ingestor with given embedding model and embedding storage
+        // 使用给定的嵌入模型和嵌入存储创建导入器
         var ingestor = EmbeddingStoreIngestor.builder()
                 .embeddingModel(embeddingModel)
                 .embeddingStore(embeddingStore)
                 .build();
 
-        // Read menu items from JSON
+        // 从JSON文件读取菜单项
         var menuItems = menuItemsService.getMenuItems();
 
-        // Create text representations of menu items
+        // 创建菜单项的文本表示
         var documents = menuItems.stream()
                 .map(this::generateDocument)
                 .toList();
 
-        // Feed it to the ingestor to create embeddings and store them in embedding storage
+        // 将文档提供给导入器以创建嵌入并存储到嵌入存储中
         ingestor.ingest(documents);
 
         LOGGER.info("Ingested menu items: " + documents.size());
     }
 
     /**
-     * Converts a {@link MenuItem} into a text-based document for embedding generation.
+     * 将{@link MenuItem}转换为基于文本的文档以便生成嵌入。
      *
-     * @param item the menu item to convert
-     * @return a {@link Document} containing a formatted text representation of the menu item
+     * @param item 要转换的菜单项
+     * @return 包含格式化文本表示的{@link Document}
      */
     private Document generateDocument(MenuItem item) {
         var str = String.format(

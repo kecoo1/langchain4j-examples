@@ -15,8 +15,8 @@ import static dev.langchain4j.internal.Utils.getOrDefault;
 import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_O_MINI;
 
 public class Neo4jContentRetrieverExample {
-    // You can use "demo" api key for demonstration purposes.
-    // You can get your own OpenAI API key here: https://platform.openai.com/account/api-keys
+    // 你可以使用 "demo" API 密钥进行演示。
+    // 你可以在此处获取你自己的 OpenAI API 密钥：https://platform.openai.com/account/api-keys
     public static final String OPENAI_API_KEY = getOrDefault(System.getenv("OPENAI_API_KEY"), "demo");
     public static final String OPENAI_BASE_URL = "demo".equals(OPENAI_API_KEY) ? "http://langchain4j.dev/demo/openai/v1" : null;
 
@@ -36,10 +36,10 @@ public class Neo4jContentRetrieverExample {
                     try (Session session = driver.session()) {
                         session.run("CREATE (book:Book {title: 'Dune'})<-[:WROTE]-(author:Person {name: 'Frank Herbert'})");
                     }
-                    // The refreshSchema is needed only if we execute write operation after the `Neo4jGraph` instance, 
-                    // in this case `CREATE (book:Book...`
-                    // If CREATE (and in general write operations to the db) are performed externally before Neo4jGraph.builder(), 
-                    // the refreshSchema() is not needed
+                    // refreshSchema 仅在我们在 `Neo4jGraph` 实例之后执行写操作时才需要，
+                    // 在这种情况下是 `CREATE (book:Book...`
+                    // 如果在 Neo4jGraph.builder() 之外执行 CREATE（以及通常的数据库写操作），
+                    // 则不需要 refreshSchema()
                     graph.refreshSchema();
 
                     Neo4jText2CypherRetriever retriever = Neo4jText2CypherRetriever.builder()

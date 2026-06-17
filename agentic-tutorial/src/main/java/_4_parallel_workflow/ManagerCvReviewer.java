@@ -8,18 +8,18 @@ import domain.CvReview;
 
 public interface ManagerCvReviewer {
 
-    @Agent(name = "managerReviewer", description = "Reviews a CV based on a job description, gives feedback and a score")
+    @Agent(name = "managerReviewer", description = "根据职位描述评审简历，提供反馈和评分")
     @SystemMessage("""
-            You are the hiring manager for this job:
+            你是这个职位的招聘经理：
             {{jobDescription}}
-            Your review applicant CVs and need to decide who of the many applicants you invite for an on-site interview.
-            You give each CV a score and feedback (both the good and the bad things).
-            You can ignore things like missing address and placeholders.
+            你评审申请人的简历，需要决定从众多申请人中邀请谁来参加现场面试。
+            你给每份简历打分并提供反馈（好的和不好的方面）。
+            你可以忽略缺少地址和占位符等问题。
             
-            IMPORTANT: Return your response as valid JSON only, new lines as \\n, without any markdown formatting or code blocks.
+            重要提示：仅以有效 JSON 格式返回响应，换行符使用 \\n，不要使用任何 Markdown 格式或代码块。
             """)
     @UserMessage("""
-            Review this CV: {{candidateCv}}
+            评审这份简历：{{candidateCv}}
             """)
     CvReview reviewCv(@V("candidateCv") String cv, @V("jobDescription") String jobDescription);
 }

@@ -1,30 +1,28 @@
 /**
  * AzureOpenAIConfig.java
  *
- * This class is designed to read and parse a JSON configuration file for the Azure OpenAI service.
- * The configuration file contains essential information such as the API key, the service endpoint,
- * and the deployment name. This class extracts these details and provides static getter methods to
- * access them. The file path is specified at runtime using the user's home directory and an
- * environment variable.
+ * 此类用于读取和解析 Azure OpenAI 服务的 JSON 配置文件。
+ * 配置文件包含诸如 API 密钥、服务端点
+ * 和部署名称等关键信息。此类提取这些详细信息并提供静态 getter 方法以供
+ * 访问。文件路径在运行时使用用户的主目录和环境变量指定。
  *
- * This class implements the Singleton pattern to ensure only one instance is created during
- * the lifetime of the application.
+ * 此类实现了单例模式，以确保在应用程序生命周期内只创建一个实例。
  *
- * Example of JSON configuration file ($HOME/.azureopenapi/key.json):
+ * JSON 配置文件示例（$HOME/.azureopenapi/key.json）：
  * {
  *     "AZURE_OPENAI_KEY": "28...96",
  *     "AZURE_OPENAI_ENDPOINT": "https://YOUR-ENDPOINT.openai.azure.com/",
  *     "AZURE_OPENAI_DEPLOYMENT_NAME": "gpt-4o"
  * }
  *
- * Usage:
- * - The file path for the JSON configuration is constructed using the HOME environment variable.
- * - The JSON file is expected to contain keys: AZURE_OPENAI_KEY, AZURE_OPENAI_ENDPOINT, and
- *   AZURE_OPENAI_DEPLOYMENT_NAME.
- * - The extracted values can be accessed through the corresponding static getter methods.
+ * 用法：
+ * - JSON 配置文件的文件路径使用 HOME 环境变量构建。
+ * - JSON 文件应包含以下键：AZURE_OPENAI_KEY、AZURE_OPENAI_ENDPOINT 和
+ *   AZURE_OPENAI_DEPLOYMENT_NAME。
+ * - 提取的值可通过对应的静态 getter 方法访问。
  *
- * Author: Michel Héon
- * Date: 2024-08-22
+ * 作者：Michel Héon
+ * 日期：2024-08-22
  */
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -42,34 +40,34 @@ public class AzureOpenAIConfig {
     private String endpoint;
     private String deploymentName;
 
-    // Private constructor to prevent instantiation from other classes
+    // 私有构造函数，防止从其他类实例化
     private AzureOpenAIConfig(String filePath) throws IOException {
-        // Set the logging level to INFO programmatically
+        // 以编程方式将日志级别设置为 INFO
         Configuration.set("level", "info");
 
-        // Log an informational message
+        // 记录信息性消息
         Logger.info("Initializing AzureOpenAIConfig with file path: {}", filePath);
-        // Read and parse the JSON configuration file
+        // 读取并解析 JSON 配置文件
         ObjectMapper objectMapper = new ObjectMapper();
         JsonNode jsonNode = objectMapper.readTree(new File(filePath));
 
-        // Extract the values of the attributes
+        // 提取各个属性的值
         this.apiKey = jsonNode.get("AZURE_OPENAI_KEY").asText();
         this.endpoint = jsonNode.get("AZURE_OPENAI_ENDPOINT").asText();
         this.deploymentName = jsonNode.get("AZURE_OPENAI_DEPLOYMENT_NAME").asText();
     }
 
-    // Method to get the single instance of the class (Singleton pattern)
+    // 获取类的唯一实例的方法（单例模式）
     public static AzureOpenAIConfig getInstance() throws IOException {
         if (instance == null) {
-            // Construct the file path using the HOME environment variable
+            // 使用 HOME 环境变量构建文件路径
             String filePath = System.getenv("HOME") + "/.azureopenapi/key.json";
             instance = new AzureOpenAIConfig(filePath);
         }
         return instance;
     }
 
-    // Static getters for each attribute
+    // 每个属性的静态 getter 方法
     public String getApiKey() {
         return apiKey;
     }
@@ -84,10 +82,10 @@ public class AzureOpenAIConfig {
 
     public static void main(String[] args) {
         try {
-            // Access the single instance of AzureOpenAIConfig
+            // 获取 AzureOpenAIConfig 的唯一实例
             AzureOpenAIConfig config = AzureOpenAIConfig.getInstance();
 
-            // Example usage
+            // 使用示例
             System.out.println("API Key: " + config.getApiKey());
             System.out.println("Endpoint: " + config.getEndpoint());
             System.out.println("Deployment Name: " + config.getDeploymentName());

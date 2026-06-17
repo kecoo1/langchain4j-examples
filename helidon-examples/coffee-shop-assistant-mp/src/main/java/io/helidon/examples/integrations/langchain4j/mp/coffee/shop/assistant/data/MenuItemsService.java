@@ -11,19 +11,18 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
- * A service for managing and retrieving menu items from a JSON file.
+ * 用于管理和从JSON文件中获取菜单项的服务。
  *
- * This service loads menu items from a specified JSON file path, which is provided
- * via the application configuration.
+ * 该服务从通过应用程序配置指定的JSON文件路径加载菜单项。
  */
 @ApplicationScoped
 public class MenuItemsService {
     private final Path jsonPath;
 
     /**
-     * Constructs a {@code MenuItemsService} instance.
+     * 构造一个{@code MenuItemsService}实例。
      *
-     * @param jsonPath the file path to the menu items JSON file, injected from configuration
+     * @param jsonPath 菜单项JSON文件的路径，从配置注入
      */
     @Inject
     MenuItemsService(@ConfigProperty(name = "app.menu-items") String jsonPath) {
@@ -31,10 +30,10 @@ public class MenuItemsService {
     }
 
     /**
-     * Retrieves the list of menu items from the JSON file.
+     * 从JSON文件中获取菜单项列表。
      *
-     * @return a list of {@link MenuItem} objects
-     * @throws RuntimeException if an error occurs while reading or parsing the file
+     * @return {@link MenuItem}对象的列表
+     * @throws RuntimeException 如果读取或解析文件时发生错误
      */
     public List<MenuItem> getMenuItems() {
         var objectMapper = new ObjectMapper();

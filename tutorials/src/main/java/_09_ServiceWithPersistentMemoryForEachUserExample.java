@@ -49,13 +49,13 @@ public class _09_ServiceWithPersistentMemoryForEachUserExample {
         System.out.println(assistant.chat(1, "Hello, my name is Klaus"));
         System.out.println(assistant.chat(2, "Hi, my name is Francine"));
 
-        // Now, comment out the two lines above, uncomment the two lines below, and run again.
+        // 现在，注释掉上面的两行，取消下面两行的注释，然后再次运行。
 
         // System.out.println(assistant.chat(1, "What is my name?"));
         // System.out.println(assistant.chat(2, "What is my name?"));
     }
 
-    // You can create your own implementation of ChatMemoryStore and store chat memory whenever you'd like
+    // 你可以创建自己的ChatMemoryStore实现，并将聊天记忆存储在任何你喜欢的地方
     static class PersistentChatMemoryStore implements ChatMemoryStore {
 
         private final DB db = DBMaker.fileDB("multi-user-chat-memory.db").transactionEnable().make();

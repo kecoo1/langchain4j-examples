@@ -30,7 +30,7 @@ public class ChatService {
 
     @OnMessage
     @Timed(name = "chatProcessingTime", absolute = true,
-           description = "Time needed chatting to the agent.")
+           description = "与代理聊天所需的时间。")
     public void onMessage(String message, Session session) {
 
         logger.info("Server received message \"" + message + "\" "

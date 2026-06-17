@@ -14,11 +14,10 @@ import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 
 /**
- * A simple ingestor that populates the embedding store with menu items.
+ * 一个简单的数据导入器，用于将菜单项填充到嵌入存储中。
  *
- * This service reads menu items from a JSON file, converts them into text-based
- * representations, generates embeddings using an {@link EmbeddingModel}, and
- * stores them in the specified {@link EmbeddingStore}.
+ * 该服务从JSON文件中读取菜单项，将其转换为基于文本的表示形式，
+ * 使用{@link EmbeddingModel}生成嵌入向量，并将其存储到指定的{@link EmbeddingStore}中。
  */
 @Service.Singleton
 public class MenuItemsIngestor {
@@ -29,12 +28,12 @@ public class MenuItemsIngestor {
     private final MenuItemsService menuItemsService;
 
     /**
-     * Constructs a {@code MenuItemsIngestor} instance.
+     * 构造一个{@code MenuItemsIngestor}实例。
      *
-     * @param config            the application configuration
-     * @param embeddingStore    the embedding store where generated embeddings are stored
-     * @param embeddingModel    the embedding model used for generating embeddings
-     * @param menuItemsService  the service for retrieving menu items from a JSON file
+     * @param config            应用程序配置
+     * @param embeddingStore    存储生成的嵌入向量的嵌入存储
+     * @param embeddingModel    用于生成嵌入向量的嵌入模型
+     * @param menuItemsService  用于从JSON文件获取菜单项的服务
      */
     @Service.Inject
     MenuItemsIngestor(Config config,
@@ -47,38 +46,37 @@ public class MenuItemsIngestor {
     }
 
     /**
-     * Initializes the embedding store by processing menu items.
+     * 通过处理菜单项来初始化嵌入存储。
      *
-     * This method retrieves menu items, converts them into text representations,
-     * generates embeddings using the provided embedding model, and stores them
-     * in the embedding store.
+     * 该方法获取菜单项，将其转换为文本表示形式，
+     * 使用提供的嵌入模型生成嵌入向量，并将其存储到嵌入存储中。
      */
     public void ingest() {
-        // Create ingestor with given embedding model and embedding storage
+        // 使用给定的嵌入模型和嵌入存储创建导入器
         var ingestor = EmbeddingStoreIngestor.builder()
                 .embeddingModel(embeddingModel)
                 .embeddingStore(embeddingStore)
                 .build();
 
-        // Read menu items from JSON
+        // 从JSON文件读取菜单项
         var menuItems = menuItemsService.getMenuItems();
 
-        // Create text representations of menu items
+        // 创建菜单项的文本表示
         var documents = menuItems.stream()
                 .map(this::generateDocument)
                 .toList();
 
-        // Feed it to the ingestor to create embeddings and store them in embedding storage
+        // 将文档提供给导入器以创建嵌入并存储到嵌入存储中
         ingestor.ingest(documents);
 
         LOGGER.info("Ingested menu items: " + documents.size());
     }
 
     /**
-     * Converts a {@link MenuItem} into a text-based document for embedding generation.
+     * 将{@link MenuItem}转换为基于文本的文档以便生成嵌入。
      *
-     * @param item the menu item to convert
-     * @return a {@link Document} containing a formatted text representation of the menu item
+     * @param item 要转换的菜单项
+     * @return 包含格式化文本表示的{@link Document}
      */
     private Document generateDocument(MenuItem item) {
         var str = String.format(

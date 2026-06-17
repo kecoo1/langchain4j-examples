@@ -7,19 +7,19 @@ import dev.langchain4j.model.googleai.GeminiThinkingConfig;
 import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 
 /**
- * Demonstrates the thinking/reasoning capability of Google AI Gemini.
+ * 演示 Google AI Gemini 的思考/推理能力。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Enable thinking mode using {@link GeminiThinkingConfig}</li>
- *   <li>Configure the thinking budget (token limit for reasoning)</li>
- *   <li>Access the model's reasoning process alongside the final response</li>
+ *   <li>使用 {@link GeminiThinkingConfig} 启用思考模式</li>
+ *   <li>配置思考预算（推理的令牌限制）</li>
+ *   <li>访问模型的推理过程及最终响应</li>
  * </ul>
  *
- * <p>Thinking mode allows the model to perform step-by-step reasoning before
- * providing a final answer, which is especially useful for complex problems.
+ * <p>思考模式允许模型在提供最终答案之前进行逐步推理，
+ * 这对于复杂问题尤其有用。
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  */
 public class Example10_ChatWithThinking {
 
@@ -44,7 +44,7 @@ public class Example10_ChatWithThinking {
 
         ChatResponse response = model.chat(UserMessage.from(problem));
 
-        // Display thinking process if available
+        // 显示思考过程（如果可用）
         if (response.aiMessage().thinking() != null) {
             System.out.println("=== Thinking Process ===");
             System.out.println(response.aiMessage().thinking());

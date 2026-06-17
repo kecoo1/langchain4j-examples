@@ -26,19 +26,19 @@ public class BookingService {
     public Booking getBookingDetails(String bookingNumber, String customerName, String customerSurname) {
         ensureExists(bookingNumber, customerName, customerSurname);
 
-        // Imitating DB lookup
+        // 模拟数据库查询
         return BOOKINGS.get(bookingNumber);
     }
 
     public void cancelBooking(String bookingNumber, String customerName, String customerSurname) {
         ensureExists(bookingNumber, customerName, customerSurname);
 
-        // Imitating booking cancellation
+        // 模拟预订取消
         BOOKINGS.remove(bookingNumber);
     }
 
     private void ensureExists(String bookingNumber, String customerName, String customerSurname) {
-        // Imitating DB lookup
+        // 模拟数据库查询
 
         Booking booking = BOOKINGS.get(bookingNumber);
         if (booking == null) {

@@ -37,7 +37,7 @@ public class YugabyteDBEmbeddingStoreWithMetadataExample {
 
             EmbeddingModel embeddingModel = new AllMiniLmL6V2EmbeddingModel();
 
-            // Create YugabyteDB engine with PostgreSQL driver
+            // 使用 PostgreSQL 驱动程序创建 YugabyteDB 引擎
             engine = YugabyteDBEngine.builder()
                     .host(yugabyteContainer.getHost())
                     .port(yugabyteContainer.getMappedPort(5433))
@@ -47,7 +47,7 @@ public class YugabyteDBEmbeddingStoreWithMetadataExample {
                     .usePostgreSQLDriver(true)
                     .build();
 
-            // Configure metadata storage (JSONB format)
+            // 配置元数据存储（JSONB 格式）
             MetadataStorageConfig metadataConfig = DefaultMetadataStorageConfig.builder()
                     .storageMode(MetadataStorageMode.COMBINED_JSONB)
                     .build();
@@ -60,7 +60,7 @@ public class YugabyteDBEmbeddingStoreWithMetadataExample {
                     .createTableIfNotExists(true)
                     .build();
 
-            // Add embeddings with metadata
+            // 添加带有元数据的嵌入
             TextSegment segment1 = TextSegment.from("I like football.", 
                     Metadata.from("category", "sports").put("user", "john"));
             Embedding embedding1 = embeddingModel.embed(segment1).content();
@@ -76,7 +76,7 @@ public class YugabyteDBEmbeddingStoreWithMetadataExample {
             Embedding embedding3 = embeddingModel.embed(segment3).content();
             embeddingStore.add(embedding3, segment3);
 
-            // Search with metadata filter
+            // 使用元数据过滤器进行搜索
             Embedding queryEmbedding = embeddingModel.embed("What sport do you like?").content();
 
             Filter categoryFilter = new IsEqualTo("category", "sports");
@@ -103,13 +103,13 @@ public class YugabyteDBEmbeddingStoreWithMetadataExample {
             System.err.println("❌ Error running example: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            // Give Testcontainers time to cleanup gracefully
+            // 给Testcontainers时间优雅清理
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException ignored) {
             }
             
-            // Cleanup resources
+            // 清理资源
             System.out.println("🧹 Cleaning up resources...");
             if (engine != null) {
                 try {

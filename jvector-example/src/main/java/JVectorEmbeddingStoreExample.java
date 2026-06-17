@@ -25,10 +25,10 @@ public class JVectorEmbeddingStoreExample {
 
         File tempPath = new File(TMP_JVECTOR_EMBEDDING_STORE);
         try {
-            // Create the default embedding model
+            // 创建默认的嵌入模型
             EmbeddingModel embeddingModel = new AllMiniLmL6V2QuantizedEmbeddingModel();
 
-            // Read all lines from the text file once
+            // 一次性读取文本文件中的所有行
             if (JVectorEmbeddingStoreExample.class.getClassLoader().getResource(TEST_DOCUMENT) == null) {
                 throw new RuntimeException("Test document not found: " + TEST_DOCUMENT);
             }
@@ -44,7 +44,7 @@ public class JVectorEmbeddingStoreExample {
             }
             File indexPath = new File(tempPath, "example-index");
 
-            // First store: JVector with maxDegree 16
+            // 第一个存储：JVector，maxDegree 为 16
             EmbeddingStore<TextSegment> jvectorStore1 = JVectorEmbeddingStore.builder()
                     .dimension(384)
                     .maxDegree(16)
@@ -52,7 +52,7 @@ public class JVectorEmbeddingStoreExample {
 
             runWithStore(jvectorStore1, embeddingModel, lines, "JVectorStore(maxDegree=16)");
 
-            // Second store: JVector with a different configuration (maxDegree 8)
+            // 第二个存储：JVector，使用不同的配置（maxDegree 为 8）
             EmbeddingStore<TextSegment> jvectorStore2 = JVectorEmbeddingStore.builder()
                     .dimension(384)
                     .maxDegree(8)
@@ -63,7 +63,7 @@ public class JVectorEmbeddingStoreExample {
         } catch (Exception e) {
             System.err.println("Failed to run the example due to: " + e.getMessage());
         } finally {
-            // Clean up the temporary index directory
+            // 清理临时索引目录
             if (tempPath.exists() && tempPath.isDirectory()) {
                 final File[] files = tempPath.listFiles();
                 if (files != null) {
@@ -78,7 +78,7 @@ public class JVectorEmbeddingStoreExample {
     }
 
     /**
-     * Runs the common workflow against the provided embedding store.
+     * 对提供的嵌入存储运行通用工作流。
      */
     private static void runWithStore(EmbeddingStore<TextSegment> embeddingStore,
                                      EmbeddingModel embeddingModel,
@@ -100,7 +100,7 @@ public class JVectorEmbeddingStoreExample {
         System.out.println("Successfully added " + added + " embeddings to the store");
         System.out.println();
 
-        // Query the store with random lines from the file
+        // 从文件中随机选取行进行查询
         Random random = new Random();
         int numberOfQueries = 5;
 
@@ -138,7 +138,7 @@ public class JVectorEmbeddingStoreExample {
     }
 
     /**
-     * Read all lines from a resource file
+     * 从资源文件中读取所有行
      */
     private static List<String> readLinesFromResource(String resourceName) {
         List<String> lines = new ArrayList<>();

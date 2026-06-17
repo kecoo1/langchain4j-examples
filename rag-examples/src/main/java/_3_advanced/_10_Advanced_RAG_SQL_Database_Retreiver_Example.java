@@ -24,28 +24,28 @@ public class _10_Advanced_RAG_SQL_Database_Retreiver_Example {
 
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
      * <p>
-     * Advanced RAG in LangChain4j is described here: https://github.com/langchain4j/langchain4j/pull/538
+     * LangChain4j中的高级RAG描述见：https://github.com/langchain4j/langchain4j/pull/538
      * <p>
-     * This example demonstrates how to use SQL database content retriever.
+     * 此示例演示了如何使用SQL数据库内容检索器。
      * <p>
-     * WARNING! Although fun and exciting, {@link SqlDatabaseContentRetriever} is dangerous to use!
-     * Do not ever use it in production! The database user must have very limited READ-ONLY permissions!
-     * Although the generated SQL is somewhat validated (to ensure that the SQL is a SELECT statement),
-     * there is no guarantee that it is harmless. Use it at your own risk!
+     * 警告！尽管有趣且令人兴奋，但{@link SqlDatabaseContentRetriever}使用起来很危险！
+     * 切勿在生产环境中使用！数据库用户必须具有非常有限的只读权限！
+     * 尽管生成的SQL经过了一定程度的验证（以确保SQL是SELECT语句），
+     * 但无法保证其无害。使用风险自负！
      * <p>
-     * In this example we will use an in-memory H2 database with 3 tables: customers, products and orders.
-     * See "resources/sql" directory for more details.
+     * 在此示例中，我们将使用一个内存中的H2数据库，包含3个表：customers、products和orders。
+     * 更多详情请参见"resources/sql"目录。
      * <p>
-     * This example requires "langchain4j-experimental-sql" dependency.
+     * 此示例需要"langchain4j-experimental-sql"依赖。
      */
 
     public static void main(String[] args) {
 
         Assistant assistant = createAssistant();
 
-        // You can ask questions such as "How many customers do we have?" and "What is our top seller?".
+        // 你可以问诸如"我们有多少客户？"和"我们的畅销品是什么？"之类的问题。
         startConversationWith(assistant);
     }
 

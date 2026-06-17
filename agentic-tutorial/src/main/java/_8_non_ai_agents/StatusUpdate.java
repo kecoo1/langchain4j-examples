@@ -5,9 +5,9 @@ import dev.langchain4j.service.V;
 import domain.CvReview;
 
 /**
- * Non-AI agent that aggregates multiple CV reviews into a combined review.
- * This demonstrates how plain Java operators can be used as first-class agents
- * in agentic workflows, making them interchangeable with AI-powered agents.
+ * 非 AI 代理，根据分数更新申请状态。
+ * 这展示了普通 Java 操作如何可以作为一等代理使用
+ * 在代理工作流中，使它们与 AI 驱动的代理可互换。
  */
 public class StatusUpdate {
 
@@ -17,10 +17,10 @@ public class StatusUpdate {
         System.out.println("StatusUpdate called with score: " + score);
 
         if (score >= 8.0) {
-            // dummy database update for demo
+            // 模拟数据库更新
             System.out.println("Application status updated to: INVITED");
         } else {
-            // dummy database update for demo
+            // 模拟数据库更新
             System.out.println("Application status updated to: REJECTED");
         }
     }

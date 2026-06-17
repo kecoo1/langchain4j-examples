@@ -21,15 +21,15 @@ import static dev.langchain4j.data.message.UserMessage.userMessage;
 public class AzureOpenAiFunctionCallingExamples {
 
     /**
-     * This example demonstrates how to programmatically configure the low-level tool APIs, such as ToolSpecification,
-     * ToolExecutionRequest, and ToolExecutor.
-     * But it is recommended to use higher-level APIs as demonstrated here: https://docs.langchain4j.dev/tutorials/tools/#high-level-tool-api
+     * 此示例演示如何以编程方式配置底层工具 API，例如 ToolSpecification、
+     * ToolExecutionRequest 和 ToolExecutor。
+     * 但建议使用更高级的 API，具体请参见：https://docs.langchain4j.dev/tutorials/tools/#high-level-tool-api
      * <p>
-     * This sample goes through 4 different steps:
-     * 1. Specify the tools (WeatherTools) and the query ("What will the weather be like in London tomorrow?")
-     * 2. Model generate function arguments (model decides which tools to invoke)
-     * 3. User execute function to obtain tool results (using ToolExecutor)
-     * 4. Model generate final response based on the query and the tool results
+     * 此示例将分 4 个步骤进行：
+     * 1. 指定工具（WeatherTools）和查询（"What will the weather be like in London tomorrow?"）
+     * 2. 模型生成函数参数（模型决定调用哪些工具）
+     * 3. 用户执行函数以获取工具结果（使用 ToolExecutor）
+     * 4. 模型根据查询和工具结果生成最终响应
      */
     static class Weather_From_Manual_Configuration {
 
@@ -43,17 +43,17 @@ public class AzureOpenAiFunctionCallingExamples {
 
         public static void main(String[] args) {
 
-            // STEP 1: User specify tools and query
-            // Tools
+            // 步骤 1：用户指定工具和查询
+            // 工具
             WeatherTools weatherTools = new WeatherTools();
             List<ToolSpecification> toolSpecifications = ToolSpecifications.toolSpecificationsFrom(weatherTools);
-            // User query
+            // 用户查询
             List<ChatMessage> chatMessages = new ArrayList<>();
             UserMessage userMessage = userMessage("What will the weather be like in London tomorrow?");
             chatMessages.add(userMessage);
 
 
-            // STEP 2: Model generates function arguments
+            // 步骤 2：模型生成函数参数
             ChatRequest chatRequest = ChatRequest.builder()
                     .messages(chatMessages)
                     .parameters(ChatRequestParameters.builder()
@@ -70,7 +70,7 @@ public class AzureOpenAiFunctionCallingExamples {
             chatMessages.add(aiMessage);
 
 
-            // STEP 3: User execute function to obtain tool results
+            // 步骤 3：用户执行函数以获取工具结果
             toolExecutionRequests.forEach(toolExecutionRequest -> {
                 ToolExecutor toolExecutor = new DefaultToolExecutor(weatherTools, toolExecutionRequest);
                 System.out.println("Now let's execute the function " + toolExecutionRequest.name());
@@ -80,9 +80,9 @@ public class AzureOpenAiFunctionCallingExamples {
             });
 
 
-            // STEP 4: Model generate final response
+            // 步骤 4：模型生成最终响应
             AiMessage finalResponse = azureOpenAiModel.chat(chatMessages).aiMessage();
-            System.out.println(finalResponse.text()); //According to the payment data, the payment status of transaction T1005 is Pending.
+            System.out.println(finalResponse.text()); //根据付款数据，交易 T1005 的付款状态为 Pending。
         }
     }
 

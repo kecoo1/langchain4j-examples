@@ -11,7 +11,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
- * A service for managing and retrieving menu items from a JSON file.
+ * 用于管理和从JSON文件中获取菜单项的服务。
  */
 @Service.Singleton
 public class MenuItemsService {
@@ -19,10 +19,10 @@ public class MenuItemsService {
     private final Path jsonPath;
 
     /**
-     * Constructs a {@code MenuItemsService} instance.
+     * 构造一个{@code MenuItemsService}实例。
      *
-     * @param config the configuration containing the path to the menu items JSON file
-     * @throws IllegalStateException if the configuration key {@code app.menu-items} is missing
+     * @param config 包含菜单项JSON文件路径的配置
+     * @throws IllegalStateException 如果配置键{@code app.menu-items}缺失
      */
     @Service.Inject
     MenuItemsService(Config config) {
@@ -32,10 +32,10 @@ public class MenuItemsService {
     }
 
     /**
-     * Retrieves the list of menu items from the configured JSON file.
+     * 从配置的JSON文件中获取菜单项列表。
      *
-     * @return a list of {@link MenuItem} objects
-     * @throws RuntimeException if an error occurs while reading the file
+     * @return {@link MenuItem}对象的列表
+     * @throws RuntimeException 如果读取文件时发生错误
      */
     public List<MenuItem> getMenuItems() {
         var objectMapper = new ObjectMapper();

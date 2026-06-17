@@ -8,20 +8,20 @@ import domain.CvReview;
 
 public interface ScoredCvTailor {
 
-    @Agent("Tailors a CV according to specific instructions")
+    @Agent("根据特定指令定制简历")
     @SystemMessage("""
-            Here is a CV that needs tailoring to a specific job description, feedback or other instruction.
-            You can make the CV look good to meet the requirements, but don't invent facts.
-            You can drop irrelevant things if it makes the CV better suited to the instructions.
-            The goal is that the applicant gets an interview and can then live up to the CV.
-            The current CV: {{cv}}
+            这里有一份需要根据特定职位描述、反馈或其他指令进行定制的简历。
+            你可以让简历看起来更好以符合要求，但不要编造事实。
+            你可以删除不相关的内容，使简历更适合指令要求。
+            目标是让申请人获得面试机会，并且能够胜任简历所描述的内容。
+            当前简历：{{cv}}
             """)
     @UserMessage("""
-            Here are the instructions and feedback for tailoring the CV:
-            (Again, do not invent facts that are not part of the original CV. 
-            If the applicant is not suitable, highlight his existing features 
-            that match most closely, but do not make up facts)
-            The review: {{cvReview}}
+            以下是定制简历的指令和反馈：
+            （同样，不要编造原始简历中不存在的事实。
+            如果申请人不合适，突出他现有最匹配的特征，
+            但不要捏造事实）
+            评审意见：{{cvReview}}
             """)
     String tailorCv(@V("cv") String cv, @V("cvReview") CvReview cvReview);
 }

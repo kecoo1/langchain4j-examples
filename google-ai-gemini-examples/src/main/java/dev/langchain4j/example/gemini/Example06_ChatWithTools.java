@@ -16,19 +16,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Demonstrates tool/function calling with Google AI Gemini.
+ * 演示使用 Google AI Gemini 的工具/函数调用功能。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Define tools using the {@link Tool} annotation</li>
- *   <li>Provide tool specifications to the model</li>
- *   <li>Handle tool execution requests and return results</li>
- *   <li>Continue the conversation with tool results</li>
+ *   <li>使用 {@link Tool} 注解定义工具</li>
+ *   <li>向模型提供工具规格说明</li>
+ *   <li>处理工具执行请求并返回结果</li>
+ *   <li>使用工具结果继续对话</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  *
- * <p>Learn <a href="https://docs.langchain4j.dev/tutorials/tools">more</a></p>
+ * <p>了解更多 <a href="https://docs.langchain4j.dev/tutorials/tools">信息</a></p>
  */
 public class Example06_ChatWithTools {
 
@@ -51,7 +51,7 @@ public class Example06_ChatWithTools {
         ChatResponse response = model.chat(request);
         AiMessage aiMessage = response.aiMessage();
 
-        // Process tool calls if any
+        // 处理工具调用（如果有）
         while (aiMessage.hasToolExecutionRequests()) {
             System.out.println("Model requested tool execution:");
 
@@ -67,7 +67,7 @@ public class Example06_ChatWithTools {
                 messages.add(ToolExecutionResultMessage.from(toolRequest, result));
             }
 
-            // Continue the conversation with tool results
+            // 使用工具结果继续对话
             request = ChatRequest.builder()
                     .messages(messages)
                     .toolSpecifications(ToolSpecifications.toolSpecificationsFrom(calculator))
@@ -83,7 +83,7 @@ public class Example06_ChatWithTools {
     private static String executeCalculatorTool(Calculator calculator, ToolExecutionRequest request) {
         String args = request.arguments();
 
-        // Simple JSON parsing for demo purposes
+        // 为演示目的进行简单的 JSON 解析
         double a = extractNumber(args, "a");
         double b = extractNumber(args, "b");
 

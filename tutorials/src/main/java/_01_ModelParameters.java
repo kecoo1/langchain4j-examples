@@ -8,7 +8,7 @@ public class _01_ModelParameters {
 
     public static void main(String[] args) {
 
-        // OpenAI parameters are explained here: https://platform.openai.com/docs/api-reference/chat/create
+        // OpenAI参数说明请参见：https://platform.openai.com/docs/api-reference/chat/create
 
         ChatModel model = OpenAiChatModel.builder()
                 .apiKey(ApiKeys.OPENAI_API_KEY)

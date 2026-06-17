@@ -31,19 +31,19 @@ import static shared.Utils.*;
 public class _04_Advanced_RAG_with_Metadata_Example {
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
      * <p>
-     * Advanced RAG in LangChain4j is described here: https://github.com/langchain4j/langchain4j/pull/538
+     * LangChain4j中的高级RAG描述见：https://github.com/langchain4j/langchain4j/pull/538
      * <p>
-     * This example illustrates how to include document source and other metadata into the LLM prompt.
+     * 此示例演示了如何在LLM提示中包含文档来源和其他元数据。
      */
 
     public static void main(String[] args) {
 
         Assistant assistant = createAssistant("documents/miles-of-smiles-terms-of-use.txt");
 
-        // Ask "What is the name of the file where cancellation policy is defined?".
-        // Observe how "file_name" metadata entry was injected into the prompt.
+        // 问"定义取消政策的文件名是什么？"。
+        // 观察"file_name"元数据项如何被注入到提示中。
         startConversationWith(assistant);
     }
 
@@ -68,9 +68,9 @@ public class _04_Advanced_RAG_with_Metadata_Example {
                 .embeddingModel(embeddingModel)
                 .build();
 
-        // Each retrieved segment should include "file_name" and "index" metadata values in the prompt
+        // 每个检索到的片段应在提示中包含"file_name"和"index"元数据值
         ContentInjector contentInjector = DefaultContentInjector.builder()
-                // .promptTemplate(...) // Formatting can also be changed
+                // .promptTemplate(...) // 格式化也可以更改
                 .metadataKeysToInclude(asList("file_name", "index"))
                 .build();
 

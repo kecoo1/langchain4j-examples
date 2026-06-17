@@ -19,12 +19,12 @@ public class WeaviateEmbeddingStoreExample {
             EmbeddingStore<TextSegment> embeddingStore = WeaviateEmbeddingStore.builder()
                     .scheme("http")
                     .host(weaviate.getHttpHostAddress())
-                    // "Default" class is used if not specified. Must start from an uppercase letter!
+                    // 如果未指定则使用 "Default" 类。必须以大写字母开头！
                     .objectClass("Test")
-                    // If true (default), then WeaviateEmbeddingStore will generate a hashed ID based on provided
-                    // text segment, which avoids duplicated entries in DB. If false, then random ID will be generated.
+                    // 如果为 true（默认值），则 WeaviateEmbeddingStore 将基于提供的
+                    // 文本段生成哈希 ID，从而避免数据库中出现重复条目。如果为 false，则将生成随机 ID。
                     .avoidDups(true)
-                    // Consistency level: ONE, QUORUM (default) or ALL.
+                    // 一致性级别：ONE、QUORUM（默认）或 ALL。
                     .consistencyLevel("ALL")
                     .build();
 

@@ -16,16 +16,16 @@ import java.util.List;
 public class McpToolsExampleOverHttp {
 
     /**
-     * This example uses the `server-everything` MCP server that showcases some aspects of the MCP protocol.
-     * In particular, we use its 'add' tool that adds two numbers.
+     * 此示例使用了展示 MCP 协议某些方面的 `server-everything` MCP 服务器。
+     * 具体来说，我们使用了它的 'add' 工具来相加两个数字。
      * <p>
-     * Before running this example, you need to start the `everything` server in SSE mode on localhost:3001.
-     * Check out https://github.com/modelcontextprotocol/servers/tree/main/src/everything
-     * and run `npm install` and `node dist/sse.js`.
+     * 在运行此示例之前，你需要在 localhost:3001 上以 SSE 模式启动 `everything` 服务器。
+     * 请查看 https://github.com/modelcontextprotocol/servers/tree/main/src/everything
+     * 并运行 `npm install` 和 `node dist/sse.js`。
      * <p>
-     * Of course, feel free to swap out the server with any other MCP server.
+     * 当然，随时可以用任何其他 MCP 服务器替换该服务器。
      * <p>
-     * Run the example and check the logs to verify that the model used the tool.
+     * 运行此示例并检查日志以验证模型是否使用了该工具。
      */
     public static void main(String[] args) throws Exception {
 

@@ -22,11 +22,11 @@ public class OpenAiImageModelExamples {
 
         Response<Image> response = model.generate("Donald Duck in New York, cartoon style");
 
-        // The new GPT image models return the image as base64-encoded data (not a URL).
+        // 新的 GPT 图像模型以 base64 编码数据（而非 URL）形式返回图像。
         Image image = response.content();
         byte[] bytes = Base64.getDecoder().decode(image.base64Data());
         Path path = Files.write(Path.of("donald-duck.png"), bytes);
 
-        System.out.println("Donald Duck is here: " + path.toAbsolutePath()); // :)
+        System.out.println("Donald Duck is here: " + path.toAbsolutePath()); // 图片已保存到这里
     }
 }

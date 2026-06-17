@@ -15,13 +15,13 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * This example demonstrates using YugabyteDB with the YugabyteDB Smart Driver.
+ * 此示例演示如何使用 YugabyteDB 配合 YugabyteDB Smart Driver。
  *
- * YugabyteDB Smart Driver is recommended for:
- * - Advanced distributed database features
- * - Topology-aware load balancing
- * - Node-aware connection management
- * - Multi-region deployments
+ * 推荐使用 YugabyteDB Smart Driver 用于：
+ * - 高级分布式数据库功能
+ * - 拓扑感知的负载均衡
+ * - 节点感知的连接管理
+ * - 多区域部署
  */
 public class YugabyteDBWithSmartDriverExample {
 
@@ -45,7 +45,7 @@ public class YugabyteDBWithSmartDriverExample {
             System.out.println("Best for: Distributed deployments with topology-aware load balancing");
             System.out.println();
 
-            // Create YugabyteDB engine with Smart Driver
+            // 使用 Smart Driver 创建 YugabyteDB 引擎
             engine = YugabyteDBEngine.builder()
                     .host(yugabyteContainer.getHost())
                     .port(yugabyteContainer.getMappedPort(5433))
@@ -63,7 +63,7 @@ public class YugabyteDBWithSmartDriverExample {
                     .createTableIfNotExists(true)
                     .build();
 
-            // Add some sample data
+            // 添加一些示例数据
             TextSegment segment1 = TextSegment.from("Smart Driver provides topology-aware load balancing.");
             Embedding embedding1 = embeddingModel.embed(segment1).content();
             embeddingStore.add(embedding1, segment1);
@@ -76,7 +76,7 @@ public class YugabyteDBWithSmartDriverExample {
             Embedding embedding3 = embeddingModel.embed(segment3).content();
             embeddingStore.add(embedding3, segment3);
 
-            // Search for similar embeddings
+            // 搜索相似的嵌入
             Embedding queryEmbedding = embeddingModel.embed("How do distributed databases handle connections?").content();
 
             EmbeddingSearchRequest searchRequest = EmbeddingSearchRequest.builder()
@@ -105,13 +105,13 @@ public class YugabyteDBWithSmartDriverExample {
             System.err.println("❌ Error running example: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            // Give Testcontainers time to cleanup gracefully
+            // 给Testcontainers时间优雅清理
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException ignored) {
             }
             
-            // Cleanup resources
+            // 清理资源
             System.out.println("🧹 Cleaning up resources...");
             if (engine != null) {
                 try {

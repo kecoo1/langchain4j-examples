@@ -3,10 +3,9 @@ package io.helidon.examples.integrations.langchain4j.se.coffee.shop.assistant.da
 import java.util.List;
 
 /**
- * Represents a menu item in the coffee shop.
+ * 表示咖啡店中的一个菜单项。
  *
- * A menu item includes details such as its name, description, category, price,
- * tags, and optional add-ons.
+ * 菜单项包含名称、描述、类别、价格、标签和可选附加项等详细信息。
  */
 public class MenuItem {
     private String name;

@@ -12,13 +12,13 @@ import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import dev.langchain4j.store.embedding.filter.Filter;
 
 /**
- * Prerequisites:
- * 1. Configure AWS credentials (via AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY environment variables,
- *    ~/.aws/credentials file, or IAM role).
- * 2. Create an S3 Vector Bucket:
+ * 前置条件：
+ * 1. 配置 AWS 凭证（通过 AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY 环境变量、
+ *    ~/.aws/credentials 文件或 IAM 角色）。
+ * 2. 创建 S3 向量存储桶：
  *    aws s3vectors create-vector-bucket --vector-bucket-name my-vector-bucket
- * 3. Set the S3_VECTORS_BUCKET_NAME environment variable to your bucket name.
- * 4. Optionally set AWS_REGION (defaults to "us-east-1").
+ * 3. 将 S3_VECTORS_BUCKET_NAME 环境变量设置为你的存储桶名称。
+ * 4. 可选：设置 AWS_REGION（默认为 "us-east-1"）。
  */
 public class S3VectorsEmbeddingStoreWithMetadataExample {
 
@@ -46,7 +46,7 @@ public class S3VectorsEmbeddingStoreWithMetadataExample {
 
             Embedding queryEmbedding = embeddingModel.embed("What is your favourite sport?").content();
 
-            // search for user 1
+            // 搜索用户1的数据
 
             Filter onlyForUser1 = metadataKey("userId").isEqualTo("1");
 
@@ -62,7 +62,7 @@ public class S3VectorsEmbeddingStoreWithMetadataExample {
             System.out.println(embeddingMatch1.score());
             System.out.println(embeddingMatch1.embedded().text());
 
-            // search for user 2
+            // 搜索用户2的数据
 
             Filter onlyForUser2 = metadataKey("userId").isEqualTo("2");
 

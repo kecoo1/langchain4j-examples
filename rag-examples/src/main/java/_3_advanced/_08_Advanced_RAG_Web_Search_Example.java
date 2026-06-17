@@ -38,13 +38,13 @@ public class _08_Advanced_RAG_Web_Search_Example {
 
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
      * <p>
-     * Advanced RAG in LangChain4j is described here: https://github.com/langchain4j/langchain4j/pull/538
+     * LangChain4j中的高级RAG描述见：https://github.com/langchain4j/langchain4j/pull/538
      * <p>
-     * This example demonstrates how to use web search engine as an additional content retriever.
+     * 此示例演示了如何使用网络搜索引擎作为额外的内容检索器。
      * <p>
-     * This example requires "langchain4j-web-search-engine-tavily" dependency.
+     * 此示例需要"langchain4j-web-search-engine-tavily"依赖。
      */
 
     public static void main(String[] args) {
@@ -56,7 +56,7 @@ public class _08_Advanced_RAG_Web_Search_Example {
 
     private static Assistant createAssistant() {
 
-        // Let's create our embedding store content retriever.
+        // 创建嵌入存储内容检索器。
         EmbeddingModel embeddingModel = new BgeSmallEnV15QuantizedEmbeddingModel();
 
         EmbeddingStore<TextSegment> embeddingStore =
@@ -69,9 +69,9 @@ public class _08_Advanced_RAG_Web_Search_Example {
                 .minScore(0.6)
                 .build();
 
-        // Let's create our web search content retriever.
+        // 创建网络搜索内容检索器。
         WebSearchEngine webSearchEngine = TavilyWebSearchEngine.builder()
-                .apiKey(System.getenv("TAVILY_API_KEY")) // get a free key: https://app.tavily.com/sign-in
+                .apiKey(System.getenv("TAVILY_API_KEY")) // 获取免费密钥：https://app.tavily.com/sign-in
                 .build();
 
         ContentRetriever webSearchContentRetriever = WebSearchContentRetriever.builder()
@@ -79,7 +79,7 @@ public class _08_Advanced_RAG_Web_Search_Example {
                 .maxResults(3)
                 .build();
 
-        // Let's create a query router that will route each query to both retrievers.
+        // 创建一个查询路由器，将每个查询路由到两个检索器。
         QueryRouter queryRouter = new DefaultQueryRouter(embeddingStoreContentRetriever, webSearchContentRetriever);
 
         RetrievalAugmentor retrievalAugmentor = DefaultRetrievalAugmentor.builder()

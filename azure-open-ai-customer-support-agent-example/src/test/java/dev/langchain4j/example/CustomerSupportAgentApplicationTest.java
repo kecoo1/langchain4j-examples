@@ -15,16 +15,16 @@ class CustomerSupportAgentApplicationTest {
     @Test
     void should_provide_booking_details_and_explain_why_cancellation_is_not_possible() {
 
-        // Please define API keys in application.properties before running this test.
+        // 请在运行此测试之前在 application.properties 中定义 API 密钥。
 
         interact(agent, "Hi, I forgot when my booking is.");
         interact(agent, "123-457");
         interact(agent, "I'm sorry I'm so inattentive today. Klaus Heisler.");
         interact(agent, "My bad, it's 123-456");
 
-        // Here, information about the cancellation policy is automatically retrieved and injected into the prompt.
-        // Although the LLM sometimes attempts to cancel the booking, it fails to do so and will explain
-        // the reason why the booking cannot be cancelled, based on the injected cancellation policy.
+        // 这里，关于取消政策的信息会自动检索并注入到提示词中。
+        // 尽管 LLM 有时会尝试取消预订，但它会失败，并根据注入的取消政策解释
+        // 为何无法取消预订。
         interact(agent, "My plans have changed, can I cancel my booking?");
     }
 

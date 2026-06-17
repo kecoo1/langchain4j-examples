@@ -9,8 +9,8 @@ import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_O_MINI;
 public class ServiceWithMemoryExample {
 
     /**
-     * See also {@link ServiceWithMemoryForEachUserExample} and {@link ServiceWithPersistentMemoryExample}.
-     * For a low-level {@link ChatMemory} API usage example, see {@link ChatMemoryExamples}.
+     * 另请参阅 {@link ServiceWithMemoryForEachUserExample} 和 {@link ServiceWithPersistentMemoryExample}。
+     * 有关底层 {@link ChatMemory} API 使用示例，请参阅 {@link ChatMemoryExamples}。
      */
 
     interface Assistant {
@@ -33,9 +33,9 @@ public class ServiceWithMemoryExample {
                 .build();
 
         String answer = assistant.chat("Hello! My name is Klaus.");
-        System.out.println(answer); // Hello Klaus! How can I assist you today?
+        System.out.println(answer); // 你好 Klaus！我今天能帮你什么？
 
         String answerWithName = assistant.chat("What is my name?");
-        System.out.println(answerWithName); // Your name is Klaus.
+        System.out.println(answerWithName); // 你的名字是 Klaus。
     }
 }

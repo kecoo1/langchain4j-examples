@@ -9,15 +9,15 @@ import jakarta.ws.rs.Produces;
 import org.mvnpm.importmap.Aggregator;
 
 /**
- * Dynamically create the import map
+ * 动态创建导入映射
  */
 @ApplicationScoped
 @Path("/_importmap")
 public class ImportmapResource {
     private String importmap;
 
-    // See https://github.com/WICG/import-maps/issues/235
-    // This does not seem to be supported by browsers yet...
+    // 参见 https://github.com/WICG/import-maps/issues/235
+    // 浏览器似乎尚未支持此功能...
     @GET
     @Path("/dynamic.importmap")
     @Produces("application/importmap+json")
@@ -35,7 +35,7 @@ public class ImportmapResource {
     @PostConstruct
     void init() {
         Aggregator aggregator = new Aggregator();
-        // Add our own mappings
+        // 添加我们自己的映射
         aggregator.addMapping("icons/", "/icons/");
         aggregator.addMapping("components/", "/components/");
         aggregator.addMapping("fonts/", "/fonts/");

@@ -8,28 +8,28 @@ import io.helidon.service.registry.Services;
 import io.helidon.webserver.WebServer;
 
 /**
- * Coffee Shop Assistant application.
+ * 咖啡店助手应用程序。
  */
 public class ApplicationMain {
 
     /**
-     * Cannot be instantiated.
+     * 无法实例化。
      */
     private ApplicationMain() {
     }
 
     /**
-     * Application main entry point.
+     * 应用程序主入口点。
      *
-     * @param args command line arguments.
+     * @param args 命令行参数。
      */
     public static void main(String[] args) {
-        // Make sure logging is enabled as the first thing
+        // 确保在第一时间启用日志记录
         LogConfig.configureRuntime();
 
         var config = Services.get(Config.class);
 
-        // Initialize embedding store
+        // 初始化嵌入存储
         Services.get(MenuItemsIngestor.class)
                 .ingest();
 

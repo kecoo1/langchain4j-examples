@@ -15,18 +15,18 @@ import dev.langchain4j.data.message.UserMessage;
 import java.util.List;
 
 /**
- * Demonstrates structured JSON responses with Google AI Gemini.
+ * 演示使用 Google AI Gemini 的结构化 JSON 响应。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Define a JSON schema for the expected response structure</li>
- *   <li>Configure the model to return responses matching the schema</li>
- *   <li>Parse structured data from model responses</li>
+ *   <li>为预期的响应结构定义 JSON 模式</li>
+ *   <li>配置模型返回匹配模式的响应</li>
+ *   <li>从模型响应中解析结构化数据</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  *
- * <p>Learn <a href="https://docs.langchain4j.dev/tutorials/structured-outputs">more</a></p>
+ * <p>了解更多 <a href="https://docs.langchain4j.dev/tutorials/structured-outputs">信息</a></p>
  */
 public class Example05_ChatWithJsonResponse {
 

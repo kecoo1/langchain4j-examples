@@ -11,24 +11,24 @@ import dev.langchain4j.model.googleai.GoogleAiGeminiBatchChatModel;
 import java.util.List;
 
 /**
- * Demonstrates inline batch chat processing with Google AI Gemini.
+ * 演示使用 Google AI Gemini 的内联批量聊天处理。
  *
- * <p>Batch processing is ideal for large-scale, non-urgent tasks, offering:
+ * <p>批量处理适用于大规模非紧急任务，具有以下优势：
  * <ul>
- *   <li>50% cost reduction compared to interactive requests</li>
- *   <li>24-hour turnaround SLO</li>
- *   <li>Up to 20MB of inline requests per batch</li>
+ *   <li>相比交互式请求成本降低 50%</li>
+ *   <li>24 小时周转 SLO</li>
+ *   <li>每批最多 20MB 的内联请求</li>
  * </ul>
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Create a batch chat model</li>
- *   <li>Submit multiple chat requests as an inline batch</li>
- *   <li>Poll for batch completion</li>
- *   <li>Retrieve and process batch results</li>
+ *   <li>创建批量聊天模型</li>
+ *   <li>以内联批处理方式提交多个聊天请求</li>
+ *   <li>轮询批量处理完成状态</li>
+ *   <li>检索和处理批量结果</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  */
 public class Example12_BatchChatInline {
 
@@ -58,7 +58,7 @@ public class Example12_BatchChatInline {
 
         System.out.println("Submitting batch with " + requests.size() + " requests...");
 
-        // Submit the batch. The returned response carries the batch id and its current state.
+        // 提交批处理。返回的响应包含批次 ID 及其当前状态。
         BatchResponse<ChatResponse> response =
                 batchModel.submit(GeminiBatchRequest.from(requests, "capitals-batch", 0L));
         var batchId = response.batchId();
@@ -66,14 +66,14 @@ public class Example12_BatchChatInline {
         System.out.println("Batch created: " + batchId);
         System.out.println("Polling for completion...");
 
-        // Poll until the batch reaches a terminal state.
+        // 轮询直到批次达到终态。
         while (!response.state().isTerminal()) {
             Thread.sleep(5000);
             response = batchModel.retrieve(batchId);
             System.out.println("  State: " + response.state());
         }
 
-        // Process results.
+        // 处理结果。
         if (response.state() == BatchState.SUCCEEDED) {
             System.out.println("\nBatch completed successfully!");
             System.out.println("Results:");
@@ -86,7 +86,7 @@ public class Example12_BatchChatInline {
             System.err.println("Batch did not succeed. State: " + response.state() + ", errors: " + response.errors());
         }
 
-        // Clean up.
+        // 清理。
         batchModel.deleteBatchJob(batchId);
         System.out.println("\nBatch job deleted.");
     }

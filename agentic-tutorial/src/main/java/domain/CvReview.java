@@ -9,7 +9,7 @@ public class CvReview {
     @Description("Feedback on the CV, what is good, what needs improvement, what skills are missing, what red flags, ...")
     public String feedback;
 
-    public CvReview() {} // no args constructor needed for deserialization, bcs other constructor is present!
+    public CvReview() {} // 无参构造函数，用于反序列化，因为存在其他构造函数！
 
     public CvReview(double score, String feedback) {
         this.score = score;

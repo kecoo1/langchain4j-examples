@@ -10,7 +10,7 @@ public class MistralAiChatModelExamples {
         public static void main(String[] args) {
 
             ChatModel model = MistralAiChatModel.builder()
-                    .apiKey(System.getenv("MISTRAL_AI_API_KEY")) // Please use your own Mistral AI API key
+                    .apiKey(System.getenv("MISTRAL_AI_API_KEY")) // 请使用你自己的 Mistral AI API 密钥
                     .modelName(MISTRAL_SMALL_LATEST)
                     .logRequests(true)
                     .logResponses(true)

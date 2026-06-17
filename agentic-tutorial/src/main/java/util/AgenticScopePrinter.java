@@ -69,7 +69,7 @@ public class AgenticScopePrinter {
             return "(empty conversation)";
         }
 
-        String[] parts = conversation.split("(?m)(?=^User:|^\\w+\\s+agent:)"); // <-- fixed
+        String[] parts = conversation.split("(?m)(?=^User:|^\\w+\\s+agent:)"); // <-- 已修复
         StringBuilder sb = new StringBuilder();
 
         Pattern agentPattern = Pattern.compile("^(\\w+)\\s+agent:(.*)$", Pattern.DOTALL);

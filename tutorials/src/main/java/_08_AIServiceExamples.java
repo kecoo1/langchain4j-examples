@@ -25,7 +25,7 @@ public class _08_AIServiceExamples {
             .timeout(ofSeconds(60))
             .build();
 
-    ////////////////// SIMPLE EXAMPLE //////////////////////
+    ////////////////// 简单示例 //////////////////////
 
     static class Simple_AI_Service_Example {
 
@@ -46,7 +46,7 @@ public class _08_AIServiceExamples {
         }
     }
 
-    ////////////////// WITH MESSAGE AND VARIABLES //////////////////////
+    ////////////////// 带消息和变量 //////////////////////
 
     static class AI_Service_with_System_Message_Example {
 
@@ -62,7 +62,7 @@ public class _08_AIServiceExamples {
 
             String answer = chef.answer("How long should I grill chicken?");
 
-            System.out.println(answer); // Grilling chicken usually takes around 10-15 minutes per side ...
+            System.out.println(answer); // 烤鸡肉通常每面需要10-15分钟...
         }
     }
 
@@ -99,7 +99,7 @@ public class _08_AIServiceExamples {
         }
     }
 
-    //////////////////// EXTRACTING DIFFERENT DATA TYPES ////////////////////
+    //////////////////// 提取不同数据类型 ////////////////////
 
     static class Sentiment_Extracting_AI_Service_Example {
 
@@ -160,7 +160,7 @@ public class _08_AIServiceExamples {
 
             List<IssueCategory> issueCategories = hotelReviewIssueAnalyzer.analyzeReview(review);
 
-            // Should output [MAINTENANCE_ISSUE, SERVICE_ISSUE, COMFORT_ISSUE, OVERALL_EXPERIENCE_ISSUE]
+            // 应输出 [MAINTENANCE_ISSUE, SERVICE_ISSUE, COMFORT_ISSUE, OVERALL_EXPERIENCE_ISSUE]
             System.out.println(issueCategories);
         }
     }
@@ -251,7 +251,7 @@ public class _08_AIServiceExamples {
 
         static class Person {
 
-            @Description("first name of a person") // you can add an optional description to help an LLM have a better understanding
+            @Description("first name of a person") // 你可以添加可选描述以帮助LLM更好地理解
             private String firstName;
             private String lastName;
             private LocalDate birthDate;
@@ -277,10 +277,10 @@ public class _08_AIServiceExamples {
             ChatModel model = OpenAiChatModel.builder()
                     .apiKey(ApiKeys.OPENAI_API_KEY)
                     .modelName(GPT_4_O_MINI)
-                    // When extracting POJOs with the LLM that supports the "json mode" feature
-                    // (e.g., OpenAI, Azure OpenAI, Vertex AI Gemini, Ollama, etc.),
-                    // it is advisable to enable it (json mode) to get more reliable results.
-                    // When using this feature, LLM will be forced to output a valid JSON.
+                    // 当使用支持"json mode"功能的LLM提取POJO时
+                    // （例如OpenAI、Azure OpenAI、Vertex AI Gemini、Ollama等），
+                    // 建议启用它（json模式）以获得更可靠的结果。
+                    // 使用此功能时，LLM将被强制输出有效的JSON。
                     .responseFormat("json_schema")
                     .strictJsonSchema(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-json-mode
                     .timeout(ofSeconds(60))
@@ -298,7 +298,7 @@ public class _08_AIServiceExamples {
         }
     }
 
-    ////////////////////// DESCRIPTIONS ////////////////////////
+    ////////////////////// 描述 ////////////////////////
 
     static class POJO_With_Descriptions_Extracting_AI_Service_Example {
 
@@ -345,10 +345,10 @@ public class _08_AIServiceExamples {
             ChatModel model = OpenAiChatModel.builder()
                     .apiKey(ApiKeys.OPENAI_API_KEY)
                     .modelName(GPT_4_O_MINI)
-                    // When extracting POJOs with the LLM that supports the "json mode" feature
-                    // (e.g., OpenAI, Azure OpenAI, Vertex AI Gemini, Ollama, etc.),
-                    // it is advisable to enable it (json mode) to get more reliable results.
-                    // When using this feature, LLM will be forced to output a valid JSON.
+                    // 当使用支持"json mode"功能的LLM提取POJO时
+                    // （例如OpenAI、Azure OpenAI、Vertex AI Gemini、Ollama等），
+                    // 建议启用它（json模式）以获得更可靠的结果。
+                    // 使用此功能时，LLM将被强制输出有效的JSON。
                     .responseFormat("json_schema")
                     .strictJsonSchema(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-json-mode
                     .timeout(ofSeconds(60))
@@ -383,7 +383,7 @@ public class _08_AIServiceExamples {
     }
 
 
-    ////////////////////////// WITH MEMORY /////////////////////////
+    ////////////////////////// 带记忆 /////////////////////////
 
     static class ServiceWithMemoryExample {
 
@@ -402,10 +402,10 @@ public class _08_AIServiceExamples {
                     .build();
 
             String answer = assistant.chat("Hello! My name is Klaus.");
-            System.out.println(answer); // Hello Klaus! How can I assist you today?
+            System.out.println(answer); // 你好Klaus！今天我能如何帮助你？
 
             String answerWithName = assistant.chat("What is my name?");
-            System.out.println(answerWithName); // Your name is Klaus.
+            System.out.println(answerWithName); // 你的名字是Klaus。
         }
     }
 
@@ -424,16 +424,16 @@ public class _08_AIServiceExamples {
                     .build();
 
             System.out.println(assistant.chat(1, "Hello, my name is Klaus"));
-            // Hi Klaus! How can I assist you today?
+            // 你好Klaus！今天我能如何帮助你？
 
             System.out.println(assistant.chat(2, "Hello, my name is Francine"));
-            // Hello Francine! How can I assist you today?
+            // 你好Francine！今天我能如何帮助你？
 
             System.out.println(assistant.chat(1, "What is my name?"));
-            // Your name is Klaus.
+            // 你的名字是Klaus。
 
             System.out.println(assistant.chat(2, "What is my name?"));
-            // Your name is Francine.
+            // 你的名字是Francine。
         }
     }
 }

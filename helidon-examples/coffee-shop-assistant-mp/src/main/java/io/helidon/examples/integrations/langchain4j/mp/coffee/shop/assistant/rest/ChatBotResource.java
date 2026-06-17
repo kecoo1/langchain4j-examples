@@ -12,10 +12,9 @@ import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.metrics.annotation.Counted;
 
 /**
- * REST resource for interacting with the AI-powered chatbot.
+ * 用于与AI驱动聊天机器人交互的REST资源。
  *
- * This resource provides an endpoint for clients to send chat queries to the AI assistant
- * and receive responses.
+ * 该资源为客户端提供端点，用于向AI助手发送聊天查询并接收响应。
  */
 @ApplicationScoped
 @Path("/")
@@ -24,9 +23,9 @@ public class ChatBotResource {
     private final ChatAiService chatAiService;
 
     /**
-     * Constructs a {@code ChatBotResource} instance.
+     * 构造一个{@code ChatBotResource}实例。
      *
-     * @param chatAiService the AI assistant service responsible for handling chat queries
+     * @param chatAiService 负责处理聊天查询的AI助手服务
      */
     @Inject
     public ChatBotResource(ChatAiService chatAiService) {
@@ -34,13 +33,13 @@ public class ChatBotResource {
     }
 
     /**
-     * Handles chat requests by forwarding the user's question to the AI assistant.
+     * 通过将用户的问题转发给AI助手来处理聊天请求。
      *
-     * This endpoint allows clients to send a chat query as a request parameter and receive
-     * a text-based response. The request count is tracked for monitoring purposes.
+     * 该端点允许客户端以请求参数的形式发送聊天查询并接收基于文本的响应。
+     * 请求计数会被跟踪以用于监控。
      *
-     * @param question the user's chat question (passed as a query parameter)
-     * @return the AI assistant's response in plain text
+     * @param question 用户的聊天问题（作为查询参数传递）
+     * @return AI助手的纯文本响应
      */
     @GET
     @Produces(MediaType.TEXT_PLAIN)

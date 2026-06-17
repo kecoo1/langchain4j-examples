@@ -12,20 +12,20 @@ import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 import java.nio.file.Path;
 
 /**
- * Demonstrates uploading a file and using it in a chat request with Google AI Gemini.
+ * 演示使用 Google AI Gemini 上传文件并在聊天请求中使用。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Upload a file using the {@link GeminiFiles} API</li>
- *   <li>Reference the uploaded file in a chat request via its URI</li>
- *   <li>Combine file content with text prompts for multimodal interaction</li>
- *   <li>Clean up by deleting the file after use</li>
+ *   <li>使用 {@link GeminiFiles} API 上传文件</li>
+ *   <li>通过 URI 在聊天请求中引用上传的文件</li>
+ *   <li>将文件内容与文本提示结合进行多模态交互</li>
+ *   <li>使用后清理删除文件</li>
  * </ul>
  *
- * <p>This pattern is useful for processing large files or reusing the same file
- * across multiple chat requests without re-uploading.
+ * <p>此模式适用于处理大文件或在多个聊天请求中重复使用同一文件，
+ * 而无需重新上传。
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  */
 public class Example08_FileUpload {
 
@@ -42,16 +42,16 @@ public class Example08_FileUpload {
                 .logRequestsAndResponses(true)
                 .build();
 
-        // Create a sample text file to upload
+        // 创建一个示例文本文件用于上传
         var file = Path.of(Example08_FileUpload.class.getClassLoader().getResource("q4-planning.pdf").toURI());
 
         GeminiFile uploadedFile = null;
         try {
-            // Upload the file
+            // 上传文件
             System.out.println("Uploading file...");
             uploadedFile = geminiFiles.uploadFile(file, "meeting-notes.txt");
 
-            // Wait for processing
+            // 等待处理完成
             while (uploadedFile.isProcessing()) {
                 Thread.sleep(500);
                 uploadedFile = geminiFiles.getMetadata(uploadedFile.name());
@@ -64,7 +64,7 @@ public class Example08_FileUpload {
 
             System.out.println("File uploaded successfully: " + uploadedFile.uri());
 
-            // Use the uploaded file in a chat request
+            // 在聊天请求中使用上传的文件
             UserMessage userMessage = UserMessage.from(
                     PdfFileContent.from(uploadedFile.uri()),
                     TextContent.from("Summarize this document and list the action items with their owners.")
@@ -78,7 +78,7 @@ public class Example08_FileUpload {
             System.out.println(response.aiMessage().text());
 
         } finally {
-            // Clean up: delete uploaded file and local temp file
+            // 清理：删除上传的文件和本地临时文件
             if (uploadedFile != null) {
                 geminiFiles.deleteFile(uploadedFile.name());
                 System.out.println("\nUploaded file deleted.");

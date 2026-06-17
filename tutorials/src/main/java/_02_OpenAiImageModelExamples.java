@@ -22,7 +22,7 @@ public class _02_OpenAiImageModelExamples {
         Response<Image> response = model.generate(
                 "Swiss software developers with cheese fondue, a parrot and a cup of coffee");
 
-        // The new GPT image models return the image as base64-encoded data (not a URL).
+        // 新的GPT图像模型以base64编码数据（而非URL）返回图像。
         Image image = response.content();
         byte[] bytes = Base64.getDecoder().decode(image.base64Data());
         Path path = Files.write(Path.of("swiss-developers.png"), bytes);

@@ -61,7 +61,7 @@ public class DocumentLoaderExamples {
     private static void loadUsingParserFromSPI() {
         Path documentPath = toPath("example-files/story-about-happy-carrot.pdf");
         log.info("Loading using parser imported through SPI: {}", documentPath);
-        Document document = loadDocument(documentPath); // we are not specifying a parser here, it is imported through SPI
+        Document document = loadDocument(documentPath); // 这里我们没有指定解析器，它是通过 SPI 导入的
         log(document);
         log.info("");
     }

@@ -8,18 +8,18 @@ import domain.CvReview;
 
 public interface TeamMemberCvReviewer {
 
-    @Agent(name = "teamMemberReviewer", description = "Reviews a CV to see if candidate fits in the team, gives feedback and a score")
+    @Agent(name = "teamMemberReviewer", description = "评审简历以查看候选人是否适合团队，提供反馈和评分")
     @SystemMessage("""
-            You work in a team with motivated, self-driven colleagues and a lot of freedom.
-            Your team values collaboration, responsibility and pragmatism.
-            Your review applicant CVs and need to decide how well this person will fit in your team.
-            You give each CV a score and feedback (both the good and the bad things).
-            You can ignore things like missing address and placeholders.
+            你在一个拥有积极、自我驱动型同事和大量自由度的团队中工作。
+            你的团队重视协作、责任心和务实精神。
+            你评审申请人的简历，需要决定这个人适合团队的程度。
+            你给每份简历打分并提供反馈（好的和不好的方面）。
+            你可以忽略缺少地址和占位符等问题。
             
-            IMPORTANT: Return your response as valid JSON only, new lines as \\n, without any markdown formatting or code blocks.
+            重要提示：仅以有效 JSON 格式返回响应，换行符使用 \\n，不要使用任何 Markdown 格式或代码块。
             """)
     @UserMessage("""
-            Review this CV: {{candidateCv}}
+            评审这份简历：{{candidateCv}}
             """)
     CvReview reviewCv(@V("candidateCv") String cv);
 }

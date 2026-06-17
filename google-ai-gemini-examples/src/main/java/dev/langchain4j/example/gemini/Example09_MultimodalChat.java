@@ -8,18 +8,18 @@ import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
 
 /**
- * Demonstrates multimodal chat capabilities with Google AI Gemini.
+ * 演示使用 Google AI Gemini 的多模态聊天功能。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Send images along with text prompts</li>
- *   <li>Use image URLs in chat requests</li>
- *   <li>Combine multiple content types in a single message</li>
+ *   <li>随文本提示发送图片</li>
+ *   <li>在聊天请求中使用图片 URL</li>
+ *   <li>在单条消息中组合多种内容类型</li>
  * </ul>
  *
- * <p>Gemini supports various multimodal inputs including images, audio, video, and PDFs.
+ * <p>Gemini 支持多种多模态输入，包括图片、音频、视频和 PDF。
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  */
 public class Example09_MultimodalChat {
 
@@ -29,7 +29,7 @@ public class Example09_MultimodalChat {
                 .modelName("gemini-2.5-flash-lite")
                 .build();
 
-        // Example using a public image URL
+        // 使用公开图片 URL 的示例
         String imageUrl = "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/1200px-Cat03.jpg";
 
         UserMessage userMessage = UserMessage.from(

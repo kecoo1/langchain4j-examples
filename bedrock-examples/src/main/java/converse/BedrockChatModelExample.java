@@ -19,9 +19,9 @@ public class BedrockChatModelExample {
 
         public static void main(String[] args) {
 
-            // For authentication, set the following environment variables:
+            // 请设置以下环境变量以进行身份验证：
             // AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
-            // More info on creating the API keys:
+            // 更多关于创建 API 密钥的信息：
             // https://docs.aws.amazon.com/bedrock/latest/userguide/api-setup.html
             ChatModel chatModel = BedrockChatModel.builder()
                     .modelId("us.amazon.nova-lite-v1:0")
@@ -78,7 +78,7 @@ public class BedrockChatModelExample {
             ChatRequestParameters defaultParameters = BedrockChatRequestParameters.builder()
                     .temperature(0.7)
                     .maxOutputTokens(100)
-                    // there are many more common parameters, see ChatRequestParameters for more info
+                    // 更多通用参数，请参阅 ChatRequestParameters
                     .build();
 
             ChatModel chatModel = BedrockChatModel.builder()
@@ -88,7 +88,7 @@ public class BedrockChatModelExample {
                     .build();
 
             ChatRequestParameters parameters = BedrockChatRequestParameters.builder()
-                    // Model choice can be overridden with request parameter
+                    // 模型选择可通过请求参数覆盖
                     .modelName("anthropic.claude-3-haiku-20240307-v1:0")
                     .temperature(1.0)
                     .maxOutputTokens(50)
@@ -96,7 +96,7 @@ public class BedrockChatModelExample {
 
             ChatRequest chatRequest = ChatRequest.builder()
                     .messages(UserMessage.from("Tell me a funny story about Java"))
-                    .parameters(parameters) // merges with and overrides default parameters
+                    .parameters(parameters) // 合并并覆盖默认参数
                     .build();
 
             ChatResponse chatResponse = chatModel.chat(chatRequest);
@@ -111,7 +111,7 @@ public class BedrockChatModelExample {
         public static void main(String[] args) {
 
             ChatRequestParameters defaultParameters = BedrockChatRequestParameters.builder()
-                    // enabling reasoning with a budget of 1024 tokens
+                    // 启用推理，预算为 1024 个 token
                     .enableReasoning(1024)
                     .build();
 

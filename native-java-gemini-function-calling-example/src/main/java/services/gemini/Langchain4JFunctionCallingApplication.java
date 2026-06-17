@@ -82,10 +82,10 @@ public class Langchain4JFunctionCallingApplication {
                    Please indicate the status for each transaction and return the results in JSON format.
                    """;
 
-			// test with VertexAI Gemini using REST API
+			// 使用 REST API 测试 VertexAI Gemini
 			functionCallGeminiWithREST(userMessage);
 
-			// test with VertexAI Gemini using gRPC
+			// 使用 gRPC 测试 VertexAI Gemini
 			functionCallGeminiWithGRPC(userMessage);
 		};
 	}
@@ -140,10 +140,10 @@ public class Langchain4JFunctionCallingApplication {
 		@Override
 		public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
 			try {
-				// Register all the classes and methods that are used through reflection
-				// or dynamic proxy generation in LangChain4j, especially those
-				// related to function calling.
-				// Register method for reflection
+				// 注册所有通过反射或
+				// 动态代理生成使用的类和方法，特别是与
+				// 函数调用相关的 LangChain4j 中的类和。
+				// 注册反射方法
 				var mcs = MemberCategory.values();
 				hints.reflection().registerType(Langchain4JFunctionCallingApplication.Assistant.class, mcs);
 				hints.proxies().registerJdkProxy(Langchain4JFunctionCallingApplication.Assistant.class);
@@ -154,9 +154,9 @@ public class Langchain4JFunctionCallingApplication {
 						ExecutableMode.INVOKE
 				);
 
-				// ... register other necessary classes and methods ...
+				// ... 注册其他必要的类和方法 ...
 			} catch (NoSuchMethodException e) {
-				// Handle the exception appropriately (e.g., log it)
+				// 以适当的方式处理异常（例如，记录它）
 				System.out.println("Error: " + e.getMessage());
 			}
 		}

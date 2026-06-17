@@ -15,19 +15,19 @@ import java.util.List;
 public class McpGithubToolsExample {
 
     /**
-     * This example uses the GitHub MCP server to showcase how
-     * to use an LLM to summarize the last commits of a public GitHub repo.
-     * Being a public repository (the LangChain4j repository is used as an example), you don't need any
-     * authentication to access the data.
+     * 此示例使用了 GitHub MCP 服务器来展示如何
+     * 使用 LLM 来总结公共 GitHub 仓库的最新提交。
+     * 由于是公共仓库（本例中使用 LangChain4j 仓库），你不需要任何
+     * 身份验证即可访问数据。
      * <p>
-     * Running this example requires Docker to be installed on your machine,
-     * because it spawns the GitHub MCP Server as a subprocess via Docker:
-     * `docker run -i mcp/git`.
+     * 运行此示例需要在你的机器上安装 Docker，
+     * 因为它会通过 Docker 将 GitHub MCP Server 作为子进程生成：
+     * `docker run -i mcp/git`。
      * <p>
-     * You first need to build the Docker image of the GitHub MCP Server that is available at `mcp/git`.
-     * See https://github.com/modelcontextprotocol/servers/tree/main/src/git to build the image.
+     * 你首先需要构建位于 `mcp/git` 的 GitHub MCP Server 的 Docker 镜像。
+     * 请参阅 https://github.com/modelcontextprotocol/servers/tree/main/src/git 来构建镜像。
      * <p>
-     * The communication with the GitHub MCP server is done directly via stdin/stdout.
+     * 与 GitHub MCP 服务器的通信直接通过 stdin/stdout 完成。
      */
     public static void main(String[] args) throws Exception {
 

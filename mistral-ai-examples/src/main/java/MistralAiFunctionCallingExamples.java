@@ -25,7 +25,7 @@ public class MistralAiFunctionCallingExamples {
     static class Payment_Data_From_AiServices {
 
         static ChatModel mistralAiModel = MistralAiChatModel.builder()
-                .apiKey(System.getenv("MISTRAL_AI_API_KEY")) // Please use your own Mistral AI API key
+                .apiKey(System.getenv("MISTRAL_AI_API_KEY")) // 请使用您自己的 Mistral AI API 密钥
                 .modelName(MISTRAL_LARGE_LATEST)
                 .build();
 
@@ -39,21 +39,20 @@ public class MistralAiFunctionCallingExamples {
         }
 
         public static void main(String[] args) {
-            // STEP 1: User specify tools and query
-            // User define all the necessary tools to be used in the chat
-            // This example uses the Payment_Transaction_Tool who define two functions as our two tools
-            Payment_Transaction_Tool paymentTool = Payment_Transaction_Tool.build();
-            // User define the query to be used in the chat
+            // 第一步：用户指定工具和查询
+            // 用户定义聊天中需要使用的所有工具
+            // 本示例使用 Payment_Transaction_Tool，其中定义了两个函数作为我们的两个工具
+            // 用户定义聊天中使用的查询
             String userMessage = "What is the status and the payment date of transaction T1005?";
 
-            // STEP 2: User asks the agent and AiServices call to the functions
+            // 第二步：用户向代理提问，AiServices 调用函数
             Assistant agent = AiServices.builder(Assistant.class)
                     .chatModel(mistralAiModel)
                     .tools(paymentTool)
                     .chatMemory(MessageWindowChatMemory.withMaxMessages(10))
                     .build();
 
-            // STEP 3: User gets the final response from the agent
+            // 第三步：用户从代理获取最终响应
             String answer = agent.chat(userMessage);
             System.out.println(answer); //According to the payment transaction tool, the payment status of transaction T1005 is Pending and the payment date is 2021-10-08.
         }
@@ -63,26 +62,26 @@ public class MistralAiFunctionCallingExamples {
     static class Payment_Data_From_Manual_Configuration {
 
         static ChatModel mistralAiModel = MistralAiChatModel.builder()
-                .apiKey(System.getenv("MISTRAL_AI_API_KEY")) // Please use your own Mistral AI API key
+                .apiKey(System.getenv("MISTRAL_AI_API_KEY")) // 请使用你自己的 Mistral AI API 密钥
                 .modelName(MISTRAL_LARGE_LATEST)
                 .logRequests(true)
                 .logResponses(true)
                 .build();
 
         public static void main(String[] args) throws Exception {
-            // This sample retrieve payment status as shown in this Mistral AI tutorial: https://docs.mistral.ai/guides/function-calling/
+            // 此样本检索支付状态，如下面的 Mistral AI 教程所示：https://docs.mistral.ai/guides/function-calling/
 
-            // STEP 1: User specify tools and query
-            // Tools
+            // 第一步：用户指定工具和查询
+            // 工具
             Payment_Transaction_Tool paymentTool = Payment_Transaction_Tool.build();
             List<ToolSpecification> tools = ToolSpecifications.toolSpecificationsFrom(paymentTool);
-            // User query
+            // 用户查询
             List<ChatMessage> chatMessages = new ArrayList<>();
             UserMessage userMessage = userMessage("What is the status of transaction T1005?");
             chatMessages.add(userMessage);
 
-            // STEP 2: Model generate function arguments
-            // Tool_choice: it's set to "auto" by default.
+            // 第二步：模型生成函数参数
+            // tool_choice：默认设置为 "auto"。
             ChatRequest chatRequest = ChatRequest.builder()
                     .messages(chatMessages)
                     .parameters(ChatRequestParameters.builder()
@@ -90,18 +89,18 @@ public class MistralAiFunctionCallingExamples {
                             .build())
                     .build();
             AiMessage aiMessage = mistralAiModel.chat(chatRequest).aiMessage();
-            aiMessage.toolExecutionRequests().forEach(toolSpec -> { // return all tools to call to answer the user query
+            aiMessage.toolExecutionRequests().forEach(toolSpec -> {             // 返回所有工具以回答用户查询
                 System.out.println("Function name: " + toolSpec.name());
                 System.out.println("Function args:" + toolSpec.arguments());
             });
             chatMessages.add(aiMessage);
 
-            // STEP 3: User execute function to obtain tool results
-            // Tool execution results is become into user tool messages (ToolExecutionResultMessage).
+            // 第三步：用户执行函数以获取工具结果
+            // 工具执行结果变为工具用户消息（ToolExecutionResultMessage）。
             List<ToolExecutionResultMessage> toolExecutionResultMessages = toolExecutor(paymentTool, aiMessage.toolExecutionRequests());
             chatMessages.addAll(toolExecutionResultMessages);
 
-            // STEP 4: Model generate final response
+            // 第四步：模型生成最终响应
             AiMessage finalResponse = mistralAiModel.chat(chatMessages).aiMessage();
             System.out.println(finalResponse.text()); //According to the payment data, the payment status of transaction T1005 is Pending.
         }
@@ -118,7 +117,7 @@ public class MistralAiFunctionCallingExamples {
                                             String.class));
                             return ToolExecutionResultMessage.from(request, toolExecutor.execute(request, memoryId));
                         } catch (NoSuchMethodException e) {
-                            System.err.println("No such tool found: " + request.name());
+                            System.err.println("找不到该工具: " + request.name());
                         }
                         return null;
                     })
@@ -131,14 +130,14 @@ public class MistralAiFunctionCallingExamples {
             return new Payment_Transaction_Tool();
         }
 
-        // Tool to be executed by mistral model to get payment status
-        @Tool("Get payment status of a transaction") // function description
+        // 由 mistral 模型执行的获取支付状态的工具
+        @Tool("Get payment status of a transaction") // 函数描述
         static String retrievePaymentStatus(@P("Transaction id to search payment data") String transactionId) {
             return getPaymentDataField(transactionId, "payment_status");
         }
 
-        // Tool to be executed by mistral model to get payment date
-        @Tool("Get payment date of a transaction") // function description
+        // 由 mistral 模型执行的获取支付日期的工具
+        @Tool("Get payment date of a transaction") // 函数描述
         static String retrievePaymentDate(@P("Transaction id to search payment data") String transactionId) {
             return getPaymentDataField(transactionId, "payment_date");
         }

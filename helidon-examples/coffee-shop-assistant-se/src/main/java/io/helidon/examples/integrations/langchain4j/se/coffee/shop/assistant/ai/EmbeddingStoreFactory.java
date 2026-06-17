@@ -9,9 +9,9 @@ import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
 
 /**
- * A factory service that provides an instance of {@link EmbeddingStore<TextSegment>}.
+ * 一个提供{@link EmbeddingStore<TextSegment>}实例的工厂服务。
  *
- * This class implements {@link Supplier} to supply a named embedding store instance.
+ * 此类实现{@link Supplier}以提供命名嵌入存储实例。
  */
 @Service.Singleton
 @Service.Named("EmbeddingStore")

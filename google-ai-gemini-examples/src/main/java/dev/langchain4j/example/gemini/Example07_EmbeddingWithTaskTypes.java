@@ -6,34 +6,34 @@ import dev.langchain4j.model.googleai.GoogleAiEmbeddingModel.TaskType;
 import dev.langchain4j.model.output.Response;
 
 /**
- * Demonstrates embedding generation with different task types using Google AI Gemini.
+ * 演示使用 Google AI Gemini 在不同任务类型下生成嵌入向量。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Configure embeddings for different use cases using {@link TaskType}</li>
- *   <li>Generate embeddings optimized for retrieval queries vs documents</li>
- *   <li>Compare embeddings across different task types</li>
+ *   <li>使用 {@link TaskType} 为不同用例配置嵌入向量</li>
+ *   <li>生成针对检索查询与文档优化的嵌入向量</li>
+ *   <li>比较不同任务类型的嵌入向量</li>
  * </ul>
  *
- * <p>Task types include:
+ * <p>任务类型包括：
  * <ul>
- *   <li>{@code RETRIEVAL_QUERY} - for search queries</li>
- *   <li>{@code RETRIEVAL_DOCUMENT} - for documents to be searched</li>
- *   <li>{@code SEMANTIC_SIMILARITY} - for comparing text similarity</li>
- *   <li>{@code CLASSIFICATION} - for text classification tasks</li>
- *   <li>{@code CLUSTERING} - for grouping similar texts</li>
+ *   <li>{@code RETRIEVAL_QUERY} - 用于搜索查询</li>
+ *   <li>{@code RETRIEVAL_DOCUMENT} - 用于待搜索的文档</li>
+ *   <li>{@code SEMANTIC_SIMILARITY} - 用于比较文本相似度</li>
+ *   <li>{@code CLASSIFICATION} - 用于文本分类任务</li>
+ *   <li>{@code CLUSTERING} - 用于对相似文本进行聚类</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  *
- * <p>Learn <a href="https://ai.google.dev/gemini-api/docs/embeddings#supported-task-types">more</a></p>
+ * <p>了解更多 <a href="https://ai.google.dev/gemini-api/docs/embeddings#supported-task-types">信息</a></p>
  */
 public class Example07_EmbeddingWithTaskTypes {
 
     public static void main(String[] args) {
         String apiKey = System.getenv("GOOGLE_AI_GEMINI_API_KEY");
 
-        // Embedding for a search query
+        // 为搜索查询生成嵌入向量
         GoogleAiEmbeddingModel queryModel = GoogleAiEmbeddingModel.builder()
                 .apiKey(apiKey)
                 .modelName("gemini-embedding-001")
@@ -46,7 +46,7 @@ public class Example07_EmbeddingWithTaskTypes {
         System.out.println("  Text: \"" + query + "\"");
         System.out.println("  Dimension: " + queryEmbedding.content().dimension());
 
-        // Embedding for a document to be searched
+        // 为待搜索的文档生成嵌入向量
         GoogleAiEmbeddingModel documentModel = GoogleAiEmbeddingModel.builder()
                 .apiKey(apiKey)
                 .modelName("gemini-embedding-001")
@@ -60,7 +60,7 @@ public class Example07_EmbeddingWithTaskTypes {
         System.out.println("  Text: \"" + document.substring(0, 50) + "...\"");
         System.out.println("  Dimension: " + documentEmbedding.content().dimension());
 
-        // Embedding for semantic similarity comparison
+        // 为语义相似度比较生成嵌入向量
         GoogleAiEmbeddingModel similarityModel = GoogleAiEmbeddingModel.builder()
                 .apiKey(apiKey)
                 .modelName("gemini-embedding-001")

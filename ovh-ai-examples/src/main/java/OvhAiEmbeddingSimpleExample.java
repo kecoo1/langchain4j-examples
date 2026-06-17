@@ -16,7 +16,7 @@ public class OvhAiEmbeddingSimpleExample {
                 .apiKey(System.getenv("OVH_AI_API_KEY"))
                 .build();
 
-        // For simplicity, this example uses an in-memory store, but you can choose any external compatible store for production environments.
+        // 为简单起见，本示例使用内存存储，但在生产环境中你可以选择任何外部兼容的存储。
         EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
 
         TextSegment segment1 = TextSegment.from("I like football.");

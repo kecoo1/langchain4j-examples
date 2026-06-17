@@ -9,7 +9,7 @@ import reactor.core.publisher.Flux;
 import static org.springframework.http.MediaType.TEXT_EVENT_STREAM_VALUE;
 
 /**
- * This is an example of using an {@link AiService}, a high-level LangChain4j API.
+ * 这是使用 {@link AiService}（高级 LangChain4j API）的示例。
  */
 @RestController
 public class AssistantController {

@@ -16,7 +16,7 @@ import static org.springframework.beans.factory.config.ConfigurableBeanFactory.S
 public class AssistantConfiguration {
 
     /**
-     * This chat memory will be used by {@link Assistant} and {@link StreamingAssistant}
+     * 此聊天记忆将被 {@link Assistant} 和 {@link StreamingAssistant} 使用
      */
     @Bean
     @Scope(SCOPE_PROTOTYPE)
@@ -25,10 +25,10 @@ public class AssistantConfiguration {
     }
 
     /**
-     * This listener will be injected into every {@link ChatModel} and {@link StreamingChatModel}
-     * bean found in the application context.
-     * It will listen for {@link ChatModel} in the {@link ChatModelController} as well as
-     * {@link Assistant} and {@link StreamingAssistant}.
+     * 此监听器将被注入到应用上下文中找到的每个 {@link ChatModel} 和 {@link StreamingChatModel}
+     * bean 中。
+     * 它将监听 {@link ChatModelController} 中的 {@link ChatModel} 以及
+     * {@link Assistant} 和 {@link StreamingAssistant}。
      */
     @Bean
     ChatModelListener chatModelListener() {

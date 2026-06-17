@@ -31,14 +31,14 @@ public class YugabyteDBEmbeddingStoreExample {
 
             EmbeddingModel embeddingModel = new AllMiniLmL6V2EmbeddingModel();
 
-            // Create YugabyteDB engine with PostgreSQL driver
+            // 使用 PostgreSQL 驱动程序创建 YugabyteDB 引擎
             engine = YugabyteDBEngine.builder()
                     .host(yugabyteContainer.getHost())
                     .port(yugabyteContainer.getMappedPort(5433))
                     .database("yugabyte")
                     .username("yugabyte")
                     .password("yugabyte")
-                    .usePostgreSQLDriver(true) // Use PostgreSQL JDBC driver
+                    .usePostgreSQLDriver(true) // 使用PostgreSQL JDBC驱动
                     .build();
 
             EmbeddingStore<TextSegment> embeddingStore = YugabyteDBEmbeddingStore.builder()
@@ -76,13 +76,13 @@ public class YugabyteDBEmbeddingStoreExample {
             System.err.println("❌ Error running example: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            // Give Testcontainers time to cleanup gracefully
+            // 给Testcontainers时间优雅清理
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException ignored) {
             }
             
-            // Cleanup resources
+            // 清理资源
             System.out.println("🧹 Cleaning up resources...");
             if (engine != null) {
                 try {

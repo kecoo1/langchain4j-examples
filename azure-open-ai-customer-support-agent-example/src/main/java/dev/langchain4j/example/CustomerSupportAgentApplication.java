@@ -36,8 +36,8 @@ public class CustomerSupportAgentApplication {
     private static final Logger log = LoggerFactory.getLogger(CustomerSupportAgentApplication.class);
 
     /**
-     * Either run this class (CustomerSupportAgentApplication) and have an interactive conversation
-     * or run a CustomerSupportAgentApplicationTest and see a simulated conversation
+     * 既可以运行此类（CustomerSupportAgentApplication）进行交互式对话，
+     * 也可以运行 CustomerSupportAgentApplicationTest 查看模拟对话。
      */
 
     @Bean
@@ -70,9 +70,9 @@ public class CustomerSupportAgentApplication {
     @Bean
     ContentRetriever contentRetriever(EmbeddingStore<TextSegment> embeddingStore, EmbeddingModel embeddingModel) {
 
-        // You will need to adjust these parameters to find the optimal setting, which will depend on two main factors:
-        // - The nature of your data
-        // - The embedding model you are using
+        // 您需要调整这些参数以找到最佳设置，这取决于两个主要因素：
+        // - 数据的性质
+        // - 所使用的嵌入模型
         int maxResults = 1;
         double minScore = 0.6;
 
@@ -94,20 +94,20 @@ public class CustomerSupportAgentApplication {
                                                ResourceLoader resourceLoader,
                                                TokenCountEstimator tokenCountEstimator) throws IOException {
 
-        // Normally, you would already have your embedding store filled with your data.
-        // However, for the purpose of this demonstration, we will:
+        // 通常情况下，您应该已经用数据填充了嵌入存储。
+        // 但为了本演示的目的，我们将：
 
-        // 1. Create an in-memory embedding store
+        // 1. 创建一个内存中的嵌入存储
         EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
 
-        // 2. Load an example document ("Miles of Smiles" terms of use)
+        // 2. 加载示例文档（"Miles of Smiles" 使用条款）
         Resource resource = resourceLoader.getResource("classpath:miles-of-smiles-terms-of-use.txt");
         Document document = loadDocument(resource.getFile().toPath(), new TextDocumentParser());
 
-        // 3. Split the document into segments 100 tokens each
-        // 4. Convert segments into embeddings
-        // 5. Store embeddings into embedding store
-        // All this can be done manually, but we will use EmbeddingStoreIngestor to automate this:
+        // 3. 将文档分割为每段 100 个 token 的片段
+        // 4. 将片段转换为嵌入向量
+        // 5. 将嵌入向量存储到嵌入存储中
+        // 这些步骤都可以手动完成，但我们将使用 EmbeddingStoreIngestor 来自动化这一过程：
         DocumentSplitter documentSplitter = DocumentSplitters.recursive(100, 0, tokenCountEstimator);
         EmbeddingStoreIngestor ingestor = EmbeddingStoreIngestor.builder()
                 .documentSplitter(documentSplitter)

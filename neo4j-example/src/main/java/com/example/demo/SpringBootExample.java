@@ -6,15 +6,15 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 /**
- * NOTE:
- * This example assumes we have a Neo4j instance with Bolt URI bolt://localhost:7687, username 'neo4j' and password 'pass1234'
- * as specified in the application.properties.
- * If needed, change the properties values to address a running instance.
+ * 注意：
+ * 此示例假定我们有一个 Neo4j 实例，其 Bolt URI 为 bolt://localhost:7687，用户名 'neo4j'，密码 'pass1234'
+ * 如 application.properties 中所指定。
+ * 如有需要，请更改属性值以指向正在运行的实例。
  * 
- * To add an embedding
+ * 添加嵌入
  * curl -X POST localhost:8083/api/embeddings/add -H "Content-Type: text/plain" -d "embeddingTest"
  * 
- * To search embeddings
+ * 搜索嵌入
  * curl -X POST localhost:8083/api/embeddings/search -H "Content-Type: text/plain" -d "querySearchTest"
  */
 @SpringBootApplication

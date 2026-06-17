@@ -28,7 +28,7 @@ public class VoyageAiEmbeddingModelExample {
     @Test
     void should_respect_encoding_format() {
 
-        // Using base64 encoding format to compress the embedding
+        // 使用 base64 编码格式来压缩嵌入
         EmbeddingModel model = VoyageAiEmbeddingModel.builder()
                 .apiKey(System.getenv("VOYAGE_API_KEY"))
                 .modelName(VoyageAiEmbeddingModelName.VOYAGE_3_LITE)
@@ -62,7 +62,7 @@ public class VoyageAiEmbeddingModelExample {
     @Test
     void should_embed_any_number_of_segments() {
 
-        // given
+        // 给定
         EmbeddingModel model = VoyageAiEmbeddingModel.builder()
                 .apiKey(System.getenv("VOYAGE_API_KEY"))
                 .modelName(VoyageAiEmbeddingModelName.VOYAGE_3_LITE)
@@ -77,7 +77,7 @@ public class VoyageAiEmbeddingModelExample {
             segments.add(TextSegment.from("text"));
         }
 
-        // when
+        // 当
         System.out.println(model.embedAll(segments));
     }
 }

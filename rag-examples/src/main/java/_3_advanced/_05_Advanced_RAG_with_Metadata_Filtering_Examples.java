@@ -30,8 +30,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 class _05_Advanced_RAG_with_Metadata_Filtering_Examples {
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
-     * More information on metadata filtering can be found here: https://github.com/langchain4j/langchain4j/pull/610
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
+     * 关于元数据过滤的更多信息，请访问：https://github.com/langchain4j/langchain4j/pull/610
      */
 
     ChatModel chatModel = OpenAiChatModel.builder()
@@ -51,14 +51,14 @@ class _05_Advanced_RAG_with_Metadata_Filtering_Examples {
         EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
         embeddingStore.add(embeddingModel.embed(dogsSegment).content(), dogsSegment);
         embeddingStore.add(embeddingModel.embed(birdsSegment).content(), birdsSegment);
-        // embeddingStore contains segments about both dogs and birds
+        // embeddingStore包含关于狗和鸟的片段
 
         Filter onlyDogs = metadataKey("animal").isEqualTo("dog");
 
         ContentRetriever contentRetriever = EmbeddingStoreContentRetriever.builder()
                 .embeddingStore(embeddingStore)
                 .embeddingModel(embeddingModel)
-                .filter(onlyDogs) // by specifying the static filter, we limit the search to segments only about dogs
+                .filter(onlyDogs) // 通过指定静态过滤器，将搜索限制为仅关于狗的片段
                 .build();
 
         Assistant assistant = AiServices.builder(Assistant.class)
@@ -91,7 +91,7 @@ class _05_Advanced_RAG_with_Metadata_Filtering_Examples {
         EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
         embeddingStore.add(embeddingModel.embed(user1Info).content(), user1Info);
         embeddingStore.add(embeddingModel.embed(user2Info).content(), user2Info);
-        // embeddingStore contains information about both first and second user
+        // embeddingStore包含关于第一个和第二个用户的信息
 
         Function<Query, Filter> filterByUserId =
                 (query) -> metadataKey("userId").isEqualTo(query.metadata().chatMemoryId().toString());
@@ -99,7 +99,7 @@ class _05_Advanced_RAG_with_Metadata_Filtering_Examples {
         ContentRetriever contentRetriever = EmbeddingStoreContentRetriever.builder()
                 .embeddingStore(embeddingStore)
                 .embeddingModel(embeddingModel)
-                // by specifying the dynamic filter, we limit the search to segments that belong only to the current user
+                // 通过指定动态过滤器，将搜索限制为仅属于当前用户的片段
                 .dynamicFilter(filterByUserId)
                 .build();
 
@@ -133,7 +133,7 @@ class _05_Advanced_RAG_with_Metadata_Filtering_Examples {
         TextSegment groundhogDay = TextSegment.from("Groundhog Day", metadata("genre", "comedy").put("year", 1993));
         TextSegment dieHard = TextSegment.from("Die Hard", metadata("genre", "action").put("year", 1998));
 
-        // describe metadata keys as if they were columns in the SQL table
+        // 描述元数据键，就像它们是在SQL表中的列一样
         TableDefinition tableDefinition = TableDefinition.builder()
                 .name("movies")
                 .addColumn("genre", "VARCHAR", "one of: [comedy, drama, action]")
@@ -150,7 +150,7 @@ class _05_Advanced_RAG_with_Metadata_Filtering_Examples {
         ContentRetriever contentRetriever = EmbeddingStoreContentRetriever.builder()
                 .embeddingStore(embeddingStore)
                 .embeddingModel(embeddingModel)
-                .dynamicFilter(query -> sqlFilterBuilder.build(query)) // LLM will generate the filter dynamically
+                .dynamicFilter(query -> sqlFilterBuilder.build(query)) // LLM将动态生成过滤器
                 .build();
 
         Assistant assistant = AiServices.builder(Assistant.class)

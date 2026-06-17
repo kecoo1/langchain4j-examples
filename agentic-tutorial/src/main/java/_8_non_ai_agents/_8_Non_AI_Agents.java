@@ -25,27 +25,27 @@ import java.util.concurrent.Executors;
 public class _8_Non_AI_Agents {
 
     static {
-        CustomLogging.setLevel(LogLevels.PRETTY, 100);  // control how much you see from the model calls
+        CustomLogging.setLevel(LogLevels.PRETTY, 100);  // 控制从模型调用中看到的信息量
     }
 
     /**
-     * Here we how to use non-AI agents (plain Java operators) within agentic workflows.
-     * Non-AI agents are simply methods, but can be used as any other type of agent.
-     * They are perfect for deterministic operations like calculations, data transformations,
-     * and aggregations, where you rather have no LLM involvement.
-     * The more steps you can outsource to non-AI agents, the faster, correcter and cheaper your workflows will be.
-     * Non-AI agents are preferred over tools for workflows where you want to enforce determinism for certain steps.
-     * In this case we want the aggregated score of the reviewers to be calculated deterministically, not by an LLM.
-     * We also update the application status in the database deterministically based on the aggregated score.
+     * 这里我们展示如何在代理工作流中使用非 AI 代理（纯 Java 操作）。
+     * 非 AI 代理就是方法，但可以像任何其他类型的代理一样使用。
+     * 它们非常适合确定性操作，如计算、数据转换
+     * 和聚合，这些场景你宁愿没有 LLM 参与。
+     * 你可以外包给非 AI 代理的步骤越多，工作流就越快、越正确、越便宜。
+     * 在希望对某些步骤强制执行确定性的工作流中，非 AI 代理优于工具。
+     * 在此案例中，我们希望评审者的聚合分数由确定性方式计算，而不是由 LLM 计算。
+     * 我们还基于聚合分数确定性地更新数据库中的申请状态。
      */
 
     private static final ChatModel CHAT_MODEL = ChatModelProvider.createChatModel();
 
     public static void main(String[] args) throws IOException {
 
-        // 1. Define the ScoreAggregator non-AI agents in this pacckage
+        // 1. 在此包中定义 ScoreAggregator 非 AI 代理
 
-        // 2. Build the AI sub-agents for the parallel review step
+        // 2. 为并行评审步骤构建 AI 子代理
         HrCvReviewer hrReviewer = AgenticServices.agentBuilder(HrCvReviewer.class)
                 .chatModel(CHAT_MODEL)
                 .outputKey("hrReview")
@@ -61,8 +61,8 @@ public class _8_Non_AI_Agents {
                 .outputKey("teamMemberReview")
                 .build();
 
-        // 3. Build the composed parallel agent
-        var executor = Executors.newFixedThreadPool(3);  // keep a reference for later closing
+        // 3. 构建组合并行代理
+        var executor = Executors.newFixedThreadPool(3);  // 保留引用以便稍后关闭
 
         UntypedAgent parallelReviewWorkflow = AgenticServices
                 .parallelBuilder()
@@ -70,22 +70,22 @@ public class _8_Non_AI_Agents {
                 .executor(executor)
                 .build();
 
-        // 4. Build the full workflow incl. non-AI agent
+        // 4. 构建包含非 AI 代理的完整工作流
         UntypedAgent collectFeedback = AgenticServices
                 .sequenceBuilder()
                 .subAgents(
                         parallelReviewWorkflow,
-                        new ScoreAggregator(), // no AgenticServices builder needed for non-AI agents. outputKey 'combinedCvReview' is defined in the class
-                        new StatusUpdate(), // takes 'combinedCvReview' as input, no output needed
-                        AgenticServices.agentAction(agenticScope -> { // another way to add non-AI agents that can operate on the AgenticScope
+                        new ScoreAggregator(), // 非 AI 代理不需要 AgenticServices builder。outputKey 'combinedCvReview' 在类中定义
+                        new StatusUpdate(), // 以 'combinedCvReview' 作为输入，无需输出
+                        AgenticServices.agentAction(agenticScope -> { // 另一种添加可在 AgenticScope 上操作的非 AI 代理的方式
                             CvReview review = (CvReview) agenticScope.readState("combinedCvReview");
-                            agenticScope.writeState("scoreAsPercentage", review.score * 100); // when agents from different systems communicate, output conversion is often needed
+                            agenticScope.writeState("scoreAsPercentage", review.score * 100); // 当来自不同系统的代理通信时，通常需要输出转换
                         })
                 )
-                .outputKey("scoreAsPercentage") // outputKey defined on the non-AI agent annotation in ScoreAggregator.java
+                .outputKey("scoreAsPercentage") // outputKey 定义在 ScoreAggregator.java 中的非 AI 代理注解上
                 .build();
 
-        // 5. Load input data
+        // 5. 加载输入数据
         String candidateCv = StringLoader.loadFromResource("/documents/tailored_cv.txt");
         String candidateContact = StringLoader.loadFromResource("/documents/candidate_contact.txt");
         String hrRequirements = StringLoader.loadFromResource("/documents/hr_requirements.txt");
@@ -100,13 +100,13 @@ public class _8_Non_AI_Agents {
                 "jobDescription", jobDescription
         );
 
-        // 6. Invoke the workflow
+        // 6. 调用工作流
         double scoreAsPercentage = (double) collectFeedback.invoke(arguments);
         executor.shutdown();
 
         System.out.println("=== SCORE AS PERCENTAGE ===");
         System.out.println(scoreAsPercentage);
-        // as we can see in the logs, the application status has also been updated accordingly
+        // 正如我们在日志中看到的，申请状态也已相应更新
 
     }
 }

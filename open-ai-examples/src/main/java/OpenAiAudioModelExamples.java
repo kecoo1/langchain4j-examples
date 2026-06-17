@@ -22,7 +22,7 @@ public class OpenAiAudioModelExamples {
 
         AudioTranscriptionResponse response = model.transcribe(AudioTranscriptionRequest.builder()
                 .audio(Audio.builder()
-                        .mimeType("audio/wav") // required
+                        .mimeType("audio/wav") // 必需
                         .binaryData(toBytes("audio.wav")).build())
                 .build());
 

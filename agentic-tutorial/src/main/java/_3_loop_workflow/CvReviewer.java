@@ -8,16 +8,16 @@ import domain.CvReview;
 
 public interface CvReviewer {
 
-    @Agent("Reviews a CV according to specific instructions, gives feedback and a score. Factor in how well the CV is tailored to the job")
+    @Agent("根据特定指令评审简历，提供反馈和评分。考虑简历对工作的匹配程度")
     @SystemMessage("""
-            You are the hiring manager for this job:
+            你是这个职位的招聘经理：
             {{jobDescription}}
-            Your review applicant CVs and need to decide who of the many applicants you invite for an on-site interview.
-            You give each CV a score and feedback (both the good and the bad things).
-            You can ignore things like missing address and placeholders.
+            你评审申请人的简历，需要决定从众多申请人中邀请谁来参加现场面试。
+            你给每份简历打分并提供反馈（好的和不好的方面）。
+            你可以忽略缺少地址和占位符等问题。
             """)
     @UserMessage("""
-            Review this CV: {{cv}}
+            评审这份简历：{{cv}}
             """)
     CvReview reviewCv(@V("cv") String cv, @V("jobDescription") String jobDescription);
 }

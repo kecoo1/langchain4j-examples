@@ -41,35 +41,35 @@ public class _06_Advanced_RAG_Skip_Retrieval_Example {
 
 
     /**
-     * Please refer to {@link Naive_RAG_Example} for a basic context.
+     * 基本背景请参阅 {@link Naive_RAG_Example}。
      * <p>
-     * Advanced RAG in LangChain4j is described here: https://github.com/langchain4j/langchain4j/pull/538
+     * LangChain4j中的高级RAG描述见：https://github.com/langchain4j/langchain4j/pull/538
      * <p>
-     * This example demonstrates how to conditionally skip retrieval.
-     * Sometimes, retrieval is unnecessary, for instance, when a user simply says "Hi".
+     * 此示例演示了如何条件性地跳过检索。
+     * 有时检索是不必要的，例如当用户只是说"Hi"时。
      * <p>
-     * There are multiple ways to implement this, but the simplest one is to use a custom {@link QueryRouter}.
-     * When retrieval should be skipped, QueryRouter will return an empty list,
-     * meaning that the query will not be routed to any {@link ContentRetriever}.
+     * 有多种方法可以实现这一点，但最简单的方法是使用自定义的{@link QueryRouter}。
+     * 当应该跳过检索时，QueryRouter将返回一个空列表，
+     * 这意味着查询将不会路由到任何{@link ContentRetriever}。
      * <p>
-     * Decision-making can be implemented in various ways:
-     * - Using rules (e.g., depending on the user's privileges, location, etc.).
-     * - Using keywords (e.g., if a query contains specific words).
-     * - Using semantic similarity (see EmbeddingModelTextClassifierExample in this repository).
-     * - Using an LLM to make a decision.
+     * 决策可以通过多种方式实现：
+     * - 使用规则（例如，取决于用户权限、位置等）。
+     * - 使用关键词（例如，如果查询包含特定词）。
+     * - 使用语义相似度（参见本仓库中的EmbeddingModelTextClassifierExample）。
+     * - 使用LLM做出决策。
      * <p>
-     * In this example, we will use an LLM to decide whether a user query should do retrieval or not.
+     * 在这个例子中，我们将使用LLM决定用户查询是否应该进行检索。
      */
 
     public static void main(String[] args) {
 
         Assistant assistant = createAssistant();
 
-        // First, say "Hi"
-        // Notice how this query is not routed to any retrievers.
+        // 首先，说"Hi"
+        // 注意这个查询如何没有路由到任何检索器。
 
-        // Now, ask "Can I cancel my reservation?"
-        // This query has been routed to our retriever.
+        // 现在，问"我可以取消预订吗？"
+        // 这个查询已经被路由到我们的检索器。
         startConversationWith(assistant);
     }
 
@@ -92,7 +92,7 @@ public class _06_Advanced_RAG_Skip_Retrieval_Example {
                 .modelName(GPT_4_O_MINI)
                 .build();
 
-        // Let's create a query router.
+        // 创建一个查询路由器。
         QueryRouter queryRouter = new QueryRouter() {
 
             private final PromptTemplate PROMPT_TEMPLATE = PromptTemplate.from(

@@ -33,29 +33,29 @@ public class JlamaBasicRagEmbedExamples {
 
         public static void main(String[] args) {
 
-            // In this very simple example, we are getting data that we want to use for RAG.
-            // We will use a history about origin of the Llama by National Geographic https://www.nationalgeographic.es/animales/llama.
+            // 在这个非常简单的示例中，我们获取要用于 RAG 的数据。
+            // 我们将使用 National Geographic 关于 Llama 起源的历史 https://www.nationalgeographic.es/animales/llama。
             Document document = loadDocument(toPath("example-files/story-about-origin-of-the-llama.txt"), new TextDocumentParser());
 
-            // In a RAG system, it is crucial to split the document into smaller chunks so that it's more effective
-            // to identify and retrieve the most relevant information in the retrieval process later
+            // 在 RAG 系统中，将文档分割成更小的块至关重要，这样可以更有效地
+            // 在后续的检索过程中识别和检索最相关的信息
             DocumentSplitter splitter = DocumentSplitters.recursive(200, 0);
             List<TextSegment> segments = splitter.split(document);
 
-            // Now, for each text segment, we need to create text embeddings, which are numeric representations of the text in the vector space.
+            // 现在，对于每个文本片段，我们需要创建文本嵌入向量，即文本在向量空间中的数值表示。
             EmbeddingModel embeddingModel = JlamaEmbeddingModel.builder().modelName("intfloat/e5-small-v2").build();
             List<Embedding> embeddings = embeddingModel.embedAll(segments).content();
 
-            // Once we get the text embeddings, we will store them in a vector database for efficient processing and retrieval.
-            // For simplicity, this example uses an in-memory store, but you can choose any external compatible store for production environments.
+            // 一旦获得文本嵌入向量，我们将它们存储在向量数据库中以实现高效的检索。
+            // 为简单起见，此示例使用内存存储，但在生产环境中您可以选择任何兼容的外部存储。
             EmbeddingStore<TextSegment> embeddingStore = new InMemoryEmbeddingStore<>();
             embeddingStore.addAll(embeddings, segments);
 
-            // Whenever users ask a question, we also need to create embeddings for this question using the same embedding models as before.
+            // 每当用户提问时，我们也需要使用相同的嵌入模型为该问题创建嵌入向量。
             String question = "Who create the llamas?";
             Embedding questionEmbedding = embeddingModel.embed(question).content();
 
-            // We can perform a search on the vector database and retrieve the most relevant text chunks based on the user question.
+            // 我们可以在向量数据库上执行搜索，并根据用户问题检索最相关的文本块。
             EmbeddingSearchRequest embeddingSearchRequest = EmbeddingSearchRequest.builder()
                     .queryEmbedding(questionEmbedding)
                     .maxResults(3)
@@ -63,8 +63,8 @@ public class JlamaBasicRagEmbedExamples {
                     .build();
             List<EmbeddingMatch<TextSegment>> relevantEmbeddings = embeddingStore.search(embeddingSearchRequest).matches();
 
-            // Now we can offer the relevant information as the context information within the prompt.
-            // Here is a prompt template where we can include both the retrieved text and user question in the prompt.
+            // 现在我们可以将相关信息作为上下文信息提供到提示中。
+            // 这是一个提示模板，我们可以在其中同时包含检索到的文本和用户问题。
             PromptTemplate promptTemplate = PromptTemplate.from(
                     "Context information is below.:\n"
                             + "------------------\n"
@@ -83,15 +83,15 @@ public class JlamaBasicRagEmbedExamples {
 
             Prompt prompt = promptTemplate.apply(promptInputs);
 
-            // Now we can use the Jlama chat model to generate the answer to the user question based on the context information.
+            // 现在我们可以使用 Jlama 聊天模型基于上下文信息生成用户问题的答案。
             ChatModel chatModel = JlamaChatModel.builder()
                     .modelName("tjake/Llama-3.2-1B-Instruct-JQ4")
-                    .temperature(0.2f) // expect a more focused and deterministic answer
+                    .temperature(0.2f) // 期望更聚焦和确定性的答案
                     .build();
 
             AiMessage aiMessage = chatModel.chat(prompt.toUserMessage()).aiMessage();
             String answer = aiMessage.text();
-            System.out.println(answer); // According to Inca legend, the llamas were created by the mythical founders of the Inca Empire....
+            System.out.println(answer); // 根据印加传说，美洲驼是由印加帝国的神话创始人创造的……
         }
     }
 

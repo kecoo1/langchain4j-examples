@@ -8,10 +8,9 @@ import io.helidon.webserver.http.ServerRequest;
 import io.helidon.webserver.http.ServerResponse;
 
 /**
- * HTTP service for interacting with the AI assistant.
+ * 用于与AI助手交互的HTTP服务。
  *
- * This service exposes a REST endpoint that allows clients to send chat queries
- * to the AI assistant and receive responses.
+ * 该服务暴露一个REST端点，允许客户端向AI助手发送聊天查询并接收响应。
  */
 @Service.Singleton
 public class ChatBotService implements HttpService {
@@ -19,9 +18,9 @@ public class ChatBotService implements HttpService {
     private final ChatAiService chatAiService;
 
     /**
-     * Constructs a {@code ChatBotService} instance.
+     * 构造一个{@code ChatBotService}实例。
      *
-     * @param chatAiService the AI assistant service responsible for handling chat queries
+     * @param chatAiService 负责处理聊天查询的AI助手服务
      */
     @Service.Inject
     public ChatBotService(ChatAiService chatAiService) {
@@ -34,14 +33,14 @@ public class ChatBotService implements HttpService {
     }
 
     /**
-     * Handles chat requests from clients.
+     * 处理来自客户端的聊天请求。
      *
-     * This method extracts the user's question from the request query parameters,
-     * forwards it to the AI assistant, and sends back the AI-generated response.
-     * If no question is provided, "Hello" is used as the default.
+     * 该方法从请求查询参数中提取用户的问题，
+     * 将其转发给AI助手，并返回AI生成的响应。
+     * 如果未提供问题，则默认使用"Hello"。
      *
-     * @param req the server request containing query parameters
-     * @param res the server response to send back the AI assistant's answer
+     * @param req 包含查询参数的服务器请求
+     * @param res 用于返回AI助手回答的服务器响应
      */
     private void chatWithAssistant(ServerRequest req, ServerResponse res) {
         var question = req.query().first("question").orElse("Hello");

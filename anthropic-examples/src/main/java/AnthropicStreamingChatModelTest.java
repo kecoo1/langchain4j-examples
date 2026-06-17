@@ -12,11 +12,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AnthropicStreamingChatModelTest {
 
     StreamingChatModel model = AnthropicStreamingChatModel.builder()
-            // API key can be created here: https://console.anthropic.com/settings/keys
+            // API 密钥可在此处创建：https://console.anthropic.com/settings/keys
             .apiKey(System.getenv("ANTHROPIC_API_KEY"))
             .modelName("claude-3-haiku-20240307")
             .logRequests(true)
-            // Other parameters can be set as well
+            // 其他参数也可设置
             .build();
 
     @Test

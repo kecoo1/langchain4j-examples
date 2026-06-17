@@ -5,21 +5,20 @@ import io.helidon.integrations.langchain4j.Ai;
 import dev.langchain4j.service.SystemMessage;
 
 /**
- * AI-powered assistant service for a coffee shop.
+ * 咖啡店的AI驱动助手服务。
  *
- * This service provides chat-based interactions where the AI acts as a virtual server.
- * The chat model and content provider implementations are automatically retrieved from
- * the service registry.
+ * 该服务提供基于聊天的交互，AI在对话中扮演虚拟服务员的角色。
+ * 聊天模型和内容提供者实现会自动从服务注册表中获取。
  */
 @Ai.Service
 @Ai.ChatMemoryWindow(10)
 public interface ChatAiService {
 
     /**
-     * Responds to a given question in a human-friendly manner.
+     * 以友好的方式响应用户的问题。
      *
-     * @param question the customer's question or request
-     * @return a response in natural language, adhering to the role of a coffee shop server
+     * @param question 客户的问题或请求
+     * @return 自然语言的回复，遵循咖啡店服务员的角色定位
      */
     @SystemMessage("""
             You are Frank - a server in a coffee shop.

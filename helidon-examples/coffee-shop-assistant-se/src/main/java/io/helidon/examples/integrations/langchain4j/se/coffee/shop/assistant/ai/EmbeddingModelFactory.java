@@ -8,9 +8,9 @@ import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.embedding.onnx.allminilml6v2.AllMiniLmL6V2EmbeddingModel;
 
 /**
- * A service factory that provides an instance of {@link EmbeddingModel}.
+ * 一个提供{@link EmbeddingModel}实例的服务工厂。
  *
- * This class implements {@link Supplier} to supply a default embedding model instance.
+ * 此类实现{@link Supplier}以提供默认的嵌入模型实例。
  */
 @Service.Singleton
 public class EmbeddingModelFactory implements Supplier<EmbeddingModel> {

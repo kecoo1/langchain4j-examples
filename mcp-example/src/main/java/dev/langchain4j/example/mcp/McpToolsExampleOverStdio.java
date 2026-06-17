@@ -15,26 +15,25 @@ import java.util.List;
 
 public class McpToolsExampleOverStdio {
 
-    // We will let the AI read the contents of this file
+    // 我们将让 AI 读取此文件的内容
     public static final String FILE_TO_BE_READ = "src/main/resources/file.txt";
 
     /**
-     * This example uses the `server-filesystem` MCP server to showcase how
-     * to allow an LLM to interact with the local filesystem.
+     * 此示例使用了 `server-filesystem` MCP 服务器来展示如何
+     * 允许 LLM 与本地文件系统交互。
      * <p>
-     * Running this example requires npm to be installed on your machine,
-     * because it spawns the `server-filesystem` as a subprocess via npm:
-     * `npm exec @modelcontextprotocol/server-filesystem@0.6.2`.
+     * 运行此示例需要在你的机器上安装 npm，
+     * 因为它会通过 npm 将 `server-filesystem` 作为子进程生成：
+     * `npm exec @modelcontextprotocol/server-filesystem@0.6.2`。
      * <p>
-     * Of course, feel free to swap out the server with any other MCP server.
+     * 当然，随时可以用任何其他 MCP 服务器替换该服务器。
      * <p>
-     * The communication with the server is done directly via stdin/stdout.
+     * 与服务器的通信直接通过 stdin/stdout 完成。
      * <p>
-     * IMPORTANT: when executing this, make sure that the working directory is
-     * equal to the root directory of the project
-     * (`langchain4j-examples/mcp-example`), otherwise the program won't be able to find
-     * the proper file to read. If you're working from another directory,
-     * adjust the path inside the StdioMcpTransport.Builder() usage in the main method.
+     * 重要提示：执行时，请确保工作目录等于
+     * 项目的根目录（`langchain4j-examples/mcp-example`），否则程序将无法找到
+     * 要读取的正确文件。如果你从其他目录工作，
+     * 请调整 main 方法中 StdioMcpTransport.Builder() 用法内的路径。
      */
     public static void main(String[] args) throws Exception {
 
@@ -48,7 +47,7 @@ public class McpToolsExampleOverStdio {
         McpTransport transport = new StdioMcpTransport.Builder()
                 .command(List.of("/usr/bin/npm", "exec",
                         "@modelcontextprotocol/server-filesystem@0.6.2",
-                        // allowed directory for the server to interact with
+                        // 服务器允许交互的目录
                         new File("src/main/resources").getAbsolutePath()
                 ))
                 .logEvents(true)

@@ -2,14 +2,14 @@ import com.azure.identity.DefaultAzureCredentialBuilder;
 import dev.langchain4j.model.azure.AzureOpenAiChatModel;
 
 /**
- * This sample demonstrates how to secure Azure OpenAI API models.
- * To run this sample, please execute the script deploy-azure-openai-security.sh.
+ * 此示例演示如何保护 Azure OpenAI API 模型。
+ * 要运行此示例，请执行脚本 deploy-azure-openai-security.sh。
  */
 public class AzureOpenAiSecurityExamples {
 
     /**
-     * This sample demonstrates that accessing a model using an API key does not work.
-     * You should get the following error message:
+     * 此示例演示使用 API 密钥访问模型是无效的。
+     * 您应该会看到以下错误信息：
      * Status code 403, "{"error":{"code":"AuthenticationTypeDisabled","message": "Key based authentication is disabled for this resource."}}"
      */
     static class ApiKey_Example {
@@ -31,8 +31,8 @@ public class AzureOpenAiSecurityExamples {
     }
 
     /**
-     * This sample demonstrates that you need to use Azure Credentials (DefaultAzureCredentialBuilder) instead of an API Key.
-     * DefaultAzureCredential combines credentials that are commonly used to authenticate when deployed, with credentials that are used to authenticate in a development environment. 
+     * 此示例演示需要使用 Azure 凭据（DefaultAzureCredentialBuilder）而非 API 密钥。
+     * DefaultAzureCredential 将部署时常用的身份验证凭据与开发环境中使用的凭据相结合。
      */
     static class Azure_Credential_Example {
 

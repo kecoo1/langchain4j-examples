@@ -37,7 +37,7 @@ public class ServiceWithAutoModerationExample {
             chat.chat("I WILL KILL YOU!!!");
         } catch (ModerationException e) {
             System.out.println(e.getMessage());
-            // Text "I WILL KILL YOU!!!" violates content policy
+            // 文本 "I WILL KILL YOU!!!" 违反了内容政策
         }
     }
 }

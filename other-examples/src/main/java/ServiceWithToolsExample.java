@@ -8,8 +8,7 @@ import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_O_MINI;
 
 public class ServiceWithToolsExample {
 
-    // Please also check CustomerSupportApplication and CustomerSupportApplicationTest
-    // from spring-boot-example module
+    // 另请参阅 spring-boot-example 模块中的 CustomerSupportApplication 和 CustomerSupportApplicationTest
 
     static class Calculator {
 
@@ -42,7 +41,7 @@ public class ServiceWithToolsExample {
         ChatModel model = OpenAiChatModel.builder()
                 .apiKey(ApiKeys.OPENAI_API_KEY)
                 .modelName(GPT_4_O_MINI)
-                .strictTools(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-tools
+                .strictTools(true) // https://docs.langchain4j.dev/integrations/language-models/open-ai#structured-outputs-for-tools（工具的结构化输出）
                 .build();
 
         Assistant assistant = AiServices.builder(Assistant.class)
@@ -56,6 +55,6 @@ public class ServiceWithToolsExample {
         String answer = assistant.chat(question);
 
         System.out.println(answer);
-        // The square root of the sum of the number of letters in the words "hello" and "world" is approximately 3.162.
+        // 单词 "hello" 和 "world" 中字母数量之和的平方根约为 3.162。
     }
 }

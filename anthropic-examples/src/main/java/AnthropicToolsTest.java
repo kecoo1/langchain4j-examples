@@ -13,12 +13,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AnthropicToolsTest {
 
     ChatModel model = AnthropicChatModel.builder()
-            // API key can be created here: https://console.anthropic.com/settings/keys
+            // API 密钥可在此处创建：https://console.anthropic.com/settings/keys
             .apiKey(System.getenv("ANTHROPIC_API_KEY"))
             .modelName(CLAUDE_HAIKU_4_5_20251001)
             .logRequests(true)
             .logResponses(true)
-            // Other parameters can be set as well
+            // 其他参数也可设置
             .build();
 
     static class Tools {

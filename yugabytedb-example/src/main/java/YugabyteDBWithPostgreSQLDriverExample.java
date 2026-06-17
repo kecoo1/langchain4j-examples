@@ -15,12 +15,12 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * This example demonstrates using YugabyteDB with the PostgreSQL JDBC driver.
+ * 此示例演示如何使用 YugabyteDB 配合 PostgreSQL JDBC 驱动程序。
  *
- * PostgreSQL JDBC driver is recommended for:
- * - Standard SQL operations
- * - Maximum PostgreSQL compatibility
- * - Simple single-node or replicated deployments
+ * 推荐使用 PostgreSQL JDBC 驱动程序用于：
+ * - 标准 SQL 操作
+ * - 最大的 PostgreSQL 兼容性
+ * - 简单的单节点或副本部署
  */
 public class YugabyteDBWithPostgreSQLDriverExample {
 
@@ -44,7 +44,7 @@ public class YugabyteDBWithPostgreSQLDriverExample {
             System.out.println("Best for: Standard SQL operations and PostgreSQL compatibility");
             System.out.println();
 
-            // Create YugabyteDB engine with PostgreSQL JDBC driver
+            // 使用 PostgreSQL JDBC 驱动程序创建 YugabyteDB 引擎
             engine = YugabyteDBEngine.builder()
                     .host(yugabyteContainer.getHost())
                     .port(yugabyteContainer.getMappedPort(5433))
@@ -62,7 +62,7 @@ public class YugabyteDBWithPostgreSQLDriverExample {
                     .createTableIfNotExists(true)
                     .build();
 
-            // Add some sample data
+            // 添加一些示例数据
             TextSegment segment1 = TextSegment.from("PostgreSQL driver provides excellent compatibility.");
             Embedding embedding1 = embeddingModel.embed(segment1).content();
             embeddingStore.add(embedding1, segment1);
@@ -75,7 +75,7 @@ public class YugabyteDBWithPostgreSQLDriverExample {
             Embedding embedding3 = embeddingModel.embed(segment3).content();
             embeddingStore.add(embedding3, segment3);
 
-            // Search for similar embeddings
+            // 搜索相似的嵌入
             Embedding queryEmbedding = embeddingModel.embed("Tell me about PostgreSQL compatibility").content();
 
             EmbeddingSearchRequest searchRequest = EmbeddingSearchRequest.builder()
@@ -98,13 +98,13 @@ public class YugabyteDBWithPostgreSQLDriverExample {
             System.err.println("❌ Error running example: " + e.getMessage());
             e.printStackTrace();
         } finally {
-            // Give Testcontainers time to cleanup gracefully
+            // 给Testcontainers时间优雅清理
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException ignored) {
             }
             
-            // Cleanup resources
+            // 清理资源
             System.out.println("🧹 Cleaning up resources...");
             if (engine != null) {
                 try {

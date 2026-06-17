@@ -22,6 +22,6 @@ public class SimpleServiceExample {
 
         String answer = assistant.chat("Hello");
 
-        System.out.println(answer); // Hello! How can I assist you today?
+        System.out.println(answer); // 你好！我今天能帮你什么？
     }
 }

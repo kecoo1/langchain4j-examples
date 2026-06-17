@@ -19,7 +19,7 @@ import static org.mapdb.Serializer.STRING;
 public class ServiceWithPersistentMemoryExample {
 
     /**
-     * See also {@link ServiceWithMemoryExample} and {@link ServiceWithPersistentMemoryForEachUserExample}.
+     * 另请参阅 {@link ServiceWithMemoryExample} 和 {@link ServiceWithPersistentMemoryForEachUserExample}。
      */
 
     interface Assistant {
@@ -45,15 +45,15 @@ public class ServiceWithPersistentMemoryExample {
                 .build();
 
         String answer = assistant.chat("Hello! My name is Klaus.");
-        System.out.println(answer); // Hello Klaus! How can I assist you today?
+        System.out.println(answer); // 你好 Klaus！我今天能帮你什么？
 
-        // Now, comment out the two lines above, uncomment the two lines below, and run again.
+        // 现在，注释掉上面的两行，取消注释下面的两行，然后再次运行。
 
         // String answerWithName = assistant.chat("What is my name?");
-        // System.out.println(answerWithName); // Your name is Klaus.
+        // System.out.println(answerWithName); // 你的名字是 Klaus。
     }
 
-    // You can create your own implementation of ChatMemoryStore and store chat memory whenever you'd like
+    // 你可以创建自己的 ChatMemoryStore 实现，并随时存储聊天记忆
     static class PersistentChatMemoryStore implements ChatMemoryStore {
 
         private final DB db = DBMaker.fileDB("chat-memory.db").transactionEnable().make();

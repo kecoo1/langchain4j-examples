@@ -5,9 +5,9 @@ import dev.langchain4j.service.V;
 import domain.CvReview;
 
 /**
- * Non-AI agent that aggregates multiple CV reviews into a combined review.
- * This demonstrates how plain Java operators can be used as first-class agents
- * in agentic workflows, making them interchangeable with AI-powered agents.
+ * 非 AI 代理，用于聚合多个简历评审为综合评审。
+ * 这展示了普通 Java 操作如何可以作为一等代理使用
+ * 在代理工作流中，使它们与 AI 驱动的代理可互换。
  */
 public class ScoreAggregator {
 

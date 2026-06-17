@@ -17,12 +17,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 class AnthropicChatModelTest {
 
     ChatModel model = AnthropicChatModel.builder()
-            // API key can be created here: https://console.anthropic.com/settings/keys
+            // API 密钥可在此处创建：https://console.anthropic.com/settings/keys
             .apiKey(System.getenv("ANTHROPIC_API_KEY"))
             .modelName("claude-3-haiku-20240307")
             .logRequests(true)
             .logResponses(true)
-            // Other parameters can be set as well
+            // 其他参数也可设置
             .build();
 
     @Test
@@ -60,10 +60,10 @@ class AnthropicChatModelTest {
                 .logResponses(true)
                 .build();
 
-        // Now cache has in beta
-        // You can send up to 4 systemMessages/Tools
+        // 缓存目前处于测试阶段
+        // 最多可发送 4 条 systemMessages/Tools
 
-        // create cache
+        // 创建缓存
         SystemMessage systemMessage = SystemMessage.from("What types of messages are supported in LangChain?".repeat(187));
         UserMessage userMessage = UserMessage.userMessage("what result it calcule 5x2 + 2x + 2 = 0?");
         ChatResponse response = modelWithCache.chat(systemMessage, userMessage);
@@ -71,7 +71,7 @@ class AnthropicChatModelTest {
         AnthropicTokenUsage createCacheTokenUsage = (AnthropicTokenUsage) response.metadata().tokenUsage();
         assertThat(createCacheTokenUsage.cacheCreationInputTokens()).isGreaterThan(0);
 
-        // read cache created
+        // 读取已创建的缓存
         ChatResponse responseToReadCache = modelWithCache.chat(systemMessage, userMessage);
         AnthropicTokenUsage readCacheTokenUsage = (AnthropicTokenUsage) responseToReadCache.metadata().tokenUsage();
         assertThat(readCacheTokenUsage.cacheReadInputTokens()).isGreaterThan(0);

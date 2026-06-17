@@ -55,7 +55,7 @@ public class ElasticsearchEmbeddingStoreWithScriptExample {
             Embedding embedding2 = embeddingModel.embed(segment2).content();
             embeddingStore.add(embedding2, segment2);
 
-            // Refresh the index so the data is visible
+            // 刷新索引以使数据可见
             client.performRequest(new Request("POST", "/default/_refresh"));
 
             Embedding queryEmbedding = embeddingModel.embed("What is your favourite sport?").content();

@@ -41,7 +41,7 @@ public class MilvusEmbeddingStoreExample {
             EmbeddingMatch<TextSegment> embeddingMatch = matches.get(0);
 
             System.out.println(embeddingMatch.score()); // 0.8144287765026093
-            System.out.println(embeddingMatch.embedded().text()); // I like football.
+            System.out.println(embeddingMatch.embedded().text()); // 我喜欢足球。
         }
     }
 }

@@ -13,15 +13,15 @@ public class BedrockStreamingChatModelExample {
 
     public static void main(String[] args) {
 
-        // For authentication, set the following environment variables:
+        // 请设置以下环境变量以进行身份验证：
         // AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
-        // More info on creating the API keys:
+        // 更多关于创建 API 密钥的信息：
         // https://docs.aws.amazon.com/bedrock/latest/userguide/api-setup.html
         StreamingChatModel model = BedrockStreamingChatModel.builder()
                 .modelId("anthropic.claude-3-5-sonnet-20240620-v1:0")
                 .region(Region.US_EAST_1)
                 .timeout(Duration.ofMinutes(1))
-                // Other parameters can be set as well
+                // 其他参数也可设置
                 .build();
 
         CompletableFuture<ChatResponse> futureChatResponse = new CompletableFuture<>();

@@ -19,36 +19,36 @@ import util.log.LogLevels;
 import java.io.IOException;
 
 /**
- * Up until now we built deterministic workflows:
- * - sequential, parallel, conditional, loop, and compositions of those.
- * You can also build a Supervisor agentic system, in which an agent will
- * decide dynamically which of his sub-agents to call in which order.
- * In this example, the Supervisor coordinates the hiring workflow:
- * He is supposed to runs HR/Manager/Team reviews and either schedule
- * an interview or send a rejection email.
- * Just like part 2 of the Composed Workflow example, but now 'self-organised'
- * Note that supervisor super-agents can be used in composed workflows just like the other super-agent types.
- * IMPORTANT: this example takes about 50s to run with GPT-4o-mini. You can see what is happening continuously in the PRETTY logs.
- * There are ways to speed up execution, see comments at the end of this file.
+ * 到目前为止，我们构建了确定性的工作流：
+ * - 顺序、并行、条件、循环，以及它们的组合。
+ * 你还可以构建监督者代理系统，其中代理将
+ * 动态决定调用哪些子代理以及以何种顺序调用。
+ * 在此示例中，监督者协调招聘工作流：
+ * 他负责运行 HR/经理/团队评审，并要么安排
+ * 面试，要么发送拒绝邮件。
+ * 就像组合工作流示例的第 2 部分，但现在是"自组织"的。
+ * 注意，监督者超级代理可以像其他超级代理类型一样在组合工作流中使用。
+ * 重要提示：此示例使用 GPT-4o-mini 运行大约需要 50 秒。你可以在 PRETTY 日志中持续看到正在发生的事情。
+ * 有加速执行的方法，请参见此文件末尾的注释。
  */
 public class _7a_Supervisor_Orchestration {
 
     static {
-        CustomLogging.setLevel(LogLevels.PRETTY, 200);  // control how much you see from the model calls
+        CustomLogging.setLevel(LogLevels.PRETTY, 200);  // 控制从模型调用中看到的信息量
     }
 
     private static final ChatModel CHAT_MODEL = ChatModelProvider.createChatModel();
 
     public static void main(String[] args) throws IOException {
 
-        // 1. Define all sub-agents
+        // 1. 定义所有子代理
         HrCvReviewer hrReviewer = AgenticServices.agentBuilder(HrCvReviewer.class)
                 .chatModel(CHAT_MODEL)
                 .outputKey("hrReview")
                 .build();
-        // importantly, if we use the same method names for multiple agents
-        // (in this case: 'reviewCv' for all reviewers) we best name our agents, like this:
-        // @Agent(name = "managerReviewer", description = "Reviews a CV based on a job description, gives feedback and a score")
+        // 重要的是，如果多个代理使用相同的方法名
+        //（在此情况下：所有评审者都使用 'reviewCv'），我们最好命名我们的代理，如下：
+        // @Agent(name = "managerReviewer", description = "根据职位描述评审简历，提供反馈和评分")
 
         ManagerCvReviewer managerReviewer = AgenticServices.agentBuilder(ManagerCvReviewer.class)
                 .chatModel(CHAT_MODEL)
@@ -70,28 +70,28 @@ public class _7a_Supervisor_Orchestration {
                 .tools(new OrganizingTools())
                 .build();
 
-        // 2. Build the Supervisor agent
+        // 2. 构建监督者代理
         SupervisorAgent hiringSupervisor = AgenticServices.supervisorBuilder()
                 .chatModel(CHAT_MODEL)
                 .subAgents(hrReviewer, managerReviewer, teamReviewer, interviewOrganizer, emailAssistant)
                 .contextGenerationStrategy(SupervisorContextStrategy.CHAT_MEMORY_AND_SUMMARIZATION)
-                .responseStrategy(SupervisorResponseStrategy.SUMMARY) // we want a summary of what happened, rather than retrieving a response
-                .supervisorContext("Always use the full panel of available reviewers. Always answer in English. When invoking agent, use pure JSON (no backticks, and new lines as backslash+n).") // optional context for the supervisor on how to behave
+                .responseStrategy(SupervisorResponseStrategy.SUMMARY) // 我们想要的是事件摘要，而不是检索单个回复
+                .supervisorContext("Always use the full panel of available reviewers. Always answer in English. When invoking agent, use pure JSON (no backticks, and new lines as backslash+n).") // 监督者行为的可选上下文
                 .build();
-        // Important to know: the supervisor will invoke 1 agent at a time and then review his plan to choose which agent to invoke next
-        // It is not possible to have agents executed in parallel by the supervisor
-        // If agents are marked as async, the supervisor will override that (no async execution) and issue a warning
+        // 重要须知：监督者将一次调用 1 个代理，然后审查其计划以选择下一个要调用的代理
+        // 监督者无法并行执行代理
+        // 如果代理被标记为异步，监督者将覆盖该设置（无异步执行）并发出警告
 
-        // 3. Load candidate CV & job description
+        // 3. 加载候选人简历与职位描述
         String jobDescription = StringLoader.loadFromResource("/documents/job_description_backend.txt");
         String candidateCv = StringLoader.loadFromResource("/documents/tailored_cv.txt");
         String candidateContact = StringLoader.loadFromResource("/documents/candidate_contact.txt");
         String hrRequirements = StringLoader.loadFromResource("/documents/hr_requirements.txt");
         String phoneInterviewNotes = StringLoader.loadFromResource("/documents/phone_interview_notes.txt");
 
-        // start a timer
+        // 启动计时器
         long start = System.nanoTime();
-        // 4. Invoke Supervisor with a natural request
+        // 4. 使用自然语言请求调用监督者
         String result = (String) hiringSupervisor.invoke(
                 "Evaluate the following candidate:\n" +
                         "Candidate CV:\n" + candidateCv + "\n\n" +
@@ -102,27 +102,27 @@ public class _7a_Supervisor_Orchestration {
         );
         long end = System.nanoTime();
         double elapsedSeconds = (end - start) / 1_000_000_000.0;
-        // in the logs you'll notice a final invocation of agent 'done', this is how the supervisor finishes the invocation series
+        // 在日志中你会注意到最后的代理 'done' 调用，这就是监督者结束调用系列的方式
 
         System.out.println("=== SUPERVISOR RUN COMPLETED in " + elapsedSeconds + " seconds ===");
         System.out.println(result);
     }
 
-    // ADVANCED USE CASES:
-    // See _7b_Supervisor_Orchestration_Advanced.java for
-    // - typed supervisor,
-    // - context engineering,
-    // - output strategies,
-    // - call chain observation,
+    // 高级用例：
+    // 参见 _7b_Supervisor_Orchestration_Advanced.java 了解
+    // - 类型化监督者，
+    // - 上下文工程，
+    // - 输出策略，
+    // - 调用链观察，
 
-    // ON LATENCY:
-    // The whole run of this flow typically takes over 60s.
-    // A solution for this is to use a fast inference provider like CEREBRAS,
-    // which will run the whole flow in 10s but makes more mistakes.
-    // To try this example with CEREBRAS, get a key (click get started with free API key)
+    // 关于延迟：
+    // 此流程的完整运行通常需要 60 秒以上。
+    // 解决方案是使用 CEREBRAS 等快速推理提供商，
+    // 可以在 10 秒内运行整个流程，但会犯更多错误。
+    // 要使用 CEREBRAS 尝试此示例，请获取密钥（点击开始，使用免费 API 密钥）
     // https://inference-docs.cerebras.ai/quickstart
-    // and save in env variables as "CEREBRAS_API_KEY"
-    // Then change line 38 to:
+    // 并保存在环境变量中为 "CEREBRAS_API_KEY"
+    // 然后将第 38 行更改为：
     // private static final ChatModel CHAT_MODEL = ChatModelProvider.createChatModel("CEREBRAS");
 
 }

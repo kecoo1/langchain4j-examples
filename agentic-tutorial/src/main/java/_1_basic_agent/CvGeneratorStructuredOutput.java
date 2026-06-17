@@ -7,12 +7,12 @@ import domain.Cv;
 
 public interface CvGeneratorStructuredOutput {
     @UserMessage("""
-            Here is information on my life and professional trajectory
-            that you should turn into a clean and complete CV.
-            Do not invent facts and do not leave out skills or experiences.
-            This CV will later be cleaned up, for now, make sure it is complete.
-            My life story: {{lifeStory}}
+            以下是我的个人经历和职业轨迹信息，
+            请将其整理成一份整洁、完整的简历（请用中文输出）。
+            不要编造事实，不要遗漏技能或经验。
+            这份简历后续还会优化，现在先确保内容完整。
+            我的经历：{{lifeStory}}
             """)
-    @Agent("Generates a clean CV based on user-provided information")
+    @Agent("根据用户提供的信息生成一份整洁的简历")
     Cv generateCv(@V("lifeStory") String userInfo);
 }

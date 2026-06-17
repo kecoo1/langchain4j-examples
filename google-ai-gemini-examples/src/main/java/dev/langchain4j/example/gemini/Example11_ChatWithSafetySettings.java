@@ -11,16 +11,16 @@ import dev.langchain4j.model.googleai.GeminiSafetySetting;
 import java.util.List;
 
 /**
- * Demonstrates configuring safety settings with Google AI Gemini.
+ * 演示使用 Google AI Gemini 配置安全设置。
  *
- * <p>This example shows how to:
+ * <p>本示例展示如何：
  * <ul>
- *   <li>Configure safety thresholds for different harm categories</li>
- *   <li>Customize content filtering behavior</li>
- *   <li>Balance safety with response flexibility</li>
+ *   <li>为不同危害类别配置安全阈值</li>
+ *   <li>自定义内容过滤行为</li>
+ *   <li>在安全性与响应灵活性之间取得平衡</li>
  * </ul>
  *
- * <p>Available harm categories:
+ * <p>可用的危害类别：
  * <ul>
  *   <li>{@code HARM_CATEGORY_HARASSMENT}</li>
  *   <li>{@code HARM_CATEGORY_HATE_SPEECH}</li>
@@ -28,7 +28,7 @@ import java.util.List;
  *   <li>{@code HARM_CATEGORY_DANGEROUS_CONTENT}</li>
  * </ul>
  *
- * <p>Available thresholds (from most to least restrictive):
+ * <p>可用阈值（从最严格到最宽松）：
  * <ul>
  *   <li>{@code BLOCK_LOW_AND_ABOVE}</li>
  *   <li>{@code BLOCK_MEDIUM_AND_ABOVE}</li>
@@ -36,9 +36,9 @@ import java.util.List;
  *   <li>{@code BLOCK_NONE}</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  *
- * <p>Learn <a href="https://ai.google.dev/gemini-api/docs/safety-settings">more</a></p>
+ * <p>了解更多 <a href="https://ai.google.dev/gemini-api/docs/safety-settings">信息</a></p>
  */
 public class Example11_ChatWithSafetySettings {
     public static void main(String[] args) {

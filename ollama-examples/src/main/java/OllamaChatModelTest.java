@@ -22,11 +22,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 class OllamaChatModelTest extends AbstractOllamaInfrastructure {
 
     /**
-     * If you have Ollama running locally,
-     * please set the OLLAMA_BASE_URL environment variable (e.g., http://localhost:11434).
-     * If you do not set the OLLAMA_BASE_URL environment variable,
-     * Testcontainers will download and start Ollama Docker container.
-     * It might take a few minutes.
+     * 如果你已在本地运行 Ollama，
+     * 请设置 OLLAMA_BASE_URL 环境变量（例如 http://localhost:11434）。
+     * 如果你未设置 OLLAMA_BASE_URL 环境变量，
+     * Testcontainers 将下载并启动 Ollama Docker 容器。
+     * 这可能需要几分钟时间。
      */
 
     @Test

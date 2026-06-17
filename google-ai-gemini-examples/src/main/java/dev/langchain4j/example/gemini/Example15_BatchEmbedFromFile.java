@@ -14,26 +14,26 @@ import java.nio.file.Files;
 import java.util.List;
 
 /**
- * Demonstrates file-based batch embedding processing with Google AI Gemini.
+ * 演示使用 Google AI Gemini 的基于文件的批量嵌入处理。
  *
- * <p>File-based batching is ideal for very large batches that exceed the 20MB inline limit.
- * The workflow is:
+ * <p>基于文件的批处理适用于超过 20MB 内联限制的超大批次。
+ * 工作流程如下：
  * <ol>
- *   <li>Write batch requests to a local JSONL file</li>
- *   <li>Upload the file using the Gemini Files API</li>
- *   <li>Submit a batch job referencing the uploaded file</li>
- *   <li>Poll for completion and retrieve results</li>
- *   <li>Process results</li>
+ *   <li>将批量请求写入本地 JSONL 文件</li>
+ *   <li>使用 Gemini Files API 上传文件</li>
+ *   <li>提交引用上传文件的批量作业</li>
+ *   <li>轮询完成状态并检索结果</li>
+ *   <li>处理结果</li>
  * </ol>
  *
- * <p>Benefits:
+ * <p>优势：
  * <ul>
- *   <li>50% cost reduction compared to interactive requests</li>
- *   <li>24-hour turnaround SLO</li>
- *   <li>Support for batches larger than 20MB</li>
+ *   <li>相比交互式请求成本降低 50%</li>
+ *   <li>24 小时周转 SLO</li>
+ *   <li>支持超过 20MB 的批次</li>
  * </ul>
  *
- * <p>Requires the {@code GOOGLE_AI_GEMINI_API_KEY} environment variable to be set.
+ * <p>需要设置 {@code GOOGLE_AI_GEMINI_API_KEY} 环境变量。
  */
 public class Example15_BatchEmbedFromFile {
 
@@ -48,7 +48,7 @@ public class Example15_BatchEmbedFromFile {
 
         var geminiFiles = GeminiFiles.builder().apiKey(apiKey).build();
 
-        // Each request is paired with a unique key so results can be correlated back to the input.
+        // 每个请求都配有一个唯一键，以便结果可以关联回输入。
         var segments = List.of(
                 new BatchFileRequest<>("ai-text", TextSegment.from("Artificial intelligence is transforming industries worldwide.")),
                 new BatchFileRequest<>("ml-text", TextSegment.from("Machine learning enables computers to learn from data.")),
@@ -56,24 +56,24 @@ public class Example15_BatchEmbedFromFile {
                 new BatchFileRequest<>("dl-text", TextSegment.from("Deep learning uses neural networks with multiple layers."))
         );
 
-        // Step 1: Write requests to a local JSONL file
+        // 步骤 1：将请求写入本地 JSONL 文件
         var tempFile = Files.createTempFile("batch-embed-requests-", ".jsonl");
         System.out.println("Writing batch embedding requests to: " + tempFile);
         try (var writer = JsonLinesWriters.streaming(tempFile)) {
             batchModel.writeBatchToFile(writer, segments);
         }
 
-        // Verify JSONL content
+        // 验证 JSONL 内容
         System.out.println("JSONL content:");
         Files.readAllLines(tempFile).forEach(line -> System.out.println("  " + line));
 
-        // Step 2: Upload the file using Gemini Files API
+        // 步骤 2：使用 Gemini Files API 上传文件
         System.out.println("\nUploading file to Gemini Files API...");
         var uploadedFile = geminiFiles.uploadFile(tempFile, "batch-embed-requests.jsonl");
         System.out.println("Uploaded file URI: " + uploadedFile.uri());
         System.out.println("File state: " + uploadedFile.state());
 
-        // Wait for file to become ACTIVE
+        // 等待文件变为 ACTIVE 状态
         while (uploadedFile.isProcessing()) {
             System.out.println("  Waiting for file to become active...");
             Thread.sleep(2000);
@@ -87,7 +87,7 @@ public class Example15_BatchEmbedFromFile {
 
         System.out.println("File is now ACTIVE");
 
-        // Step 3: Submit a batch embedding job from the uploaded file
+        // 步骤 3：从上传的文件提交批量嵌入作业
         System.out.println("\nSubmitting batch embedding job from uploaded file...");
         BatchResponse<Response<Embedding>> response = batchModel.submit("file-based-embedding-batch", uploadedFile);
         var batchId = response.batchId();
@@ -95,14 +95,14 @@ public class Example15_BatchEmbedFromFile {
         System.out.println("Batch created: " + batchId);
         System.out.println("Polling for completion...");
 
-        // Step 4: Poll until the batch reaches a terminal state
+        // 步骤 4：轮询直到批次达到终态
         while (!response.state().isTerminal()) {
             Thread.sleep(5000);
             response = batchModel.retrieve(batchId);
             System.out.println("  State: " + response.state());
         }
 
-        // Step 5: Process results
+        // 步骤 5：处理结果
         if (response.state() == BatchState.SUCCEEDED) {
             System.out.println("\nBatch completed successfully!");
             System.out.println("Results:");
@@ -122,7 +122,7 @@ public class Example15_BatchEmbedFromFile {
             System.err.println("Batch did not succeed. State: " + response.state() + ", errors: " + response.errors());
         }
 
-        // Clean up
+        // 清理
         System.out.println("\nCleaning up...");
         batchModel.deleteBatchJob(batchId);
         System.out.println("Batch job deleted.");

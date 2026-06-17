@@ -10,29 +10,27 @@ import util.StringLoader;
 import java.io.IOException;
 
 /**
- * Demonstrates how to deploy GPULlama3 as the model provider for
- * the _1b_Basic_Agent_Example_Structured from the agentic-tutorial.
+ * 演示如何将 GPULlama3 作为 agentic-tutorial 中 _1b_Basic_Agent_Example_Structured 的模型提供者部署。
  *
- * This adaptation of _1b_Basic_Agent_Example_Structured replaces the standard ChatModelProvider
- * with GPULlama3ChatModelProvider, enabling local GPU-accelerated or CPU-based inference
- * for generating structured CV output. Unlike example 1a which returns plain text, this example
- * produces a structured Cv Java object, demonstrating GPULlama3's capability to generate
- * structured data with local LLM inference.
+ * 此改编版将标准的 ChatModelProvider 替换为 GPULlama3ChatModelProvider，
+ * 为生成结构化简历输出启用本地 GPU 加速或基于 CPU 的推理。
+ * 与返回纯文本的示例 1a 不同，此示例生成结构化的 Cv Java 对象，
+ * 展示了 GPULlama3 通过本地 LLM 推理生成结构化数据的能力。
  *
- * Key differences from the original tutorial example:
- * - Uses GPULlama3ChatModelProvider instead of ChatModelProvider
- * - Requires command-line argument (GPU/CPU) to select hardware acceleration
- * - Includes exception handling for incompatible LLM-generated output
- * - Includes performance benchmarking to measure local inference time
- * - Requires LOCAL_LLMS_PATH environment variable for model file location
+ * 与原始教程示例的主要区别：
+ * - 使用 GPULlama3ChatModelProvider 替代 ChatModelProvider
+ * - 需要命令行参数（GPU/CPU）以选择硬件加速
+ * - 包含对不兼容的 LLM 生成输出的异常处理
+ * - 包含性能基准测试以测量本地推理时间
+ * - 需要 LOCAL_LLMS_PATH 环境变量以指定模型文件位置
  *
- * Usage: Run with "GPU" or "CPU" as a command-line argument.
+ * 用法：使用 "GPU" 或 "CPU" 作为命令行参数运行。
  */
 public class GPULlama3_1b_Basic_Agent_Example_Structured {
 
     public static void main(String[] args) throws IOException {
 
-        // 0. Define GPU or CPU from args
+        // 0. 从命令行参数定义 GPU 或 CPU
         if (args.length == 0) {
             System.err.println("Usage: java Main <GPU|CPU>");
             System.exit(1);
@@ -40,21 +38,21 @@ public class GPULlama3_1b_Basic_Agent_Example_Structured {
 
         boolean useGPU = args[0].equalsIgnoreCase("GPU");
 
-        // 1. Define the model that will power the agent
+        // 1. 定义驱动代理的模型
         final ChatModel CHAT_MODEL = GPULlama3ChatModelProvider.createChatModel(useGPU);
 
-        // 2. Define the agent behavior in agent_interfaces/CvGeneratorStructuredOutput.java
+        // 2. 在 agent_interfaces/CvGeneratorStructuredOutput.java 中定义代理行为
 
-        // 3. Create the agent using AgenticServices
+        // 3. 使用 AgenticServices 创建代理
         CvGeneratorStructuredOutput cvGeneratorStructuredOutput = AgenticServices
                 .agentBuilder(CvGeneratorStructuredOutput.class)
                 .chatModel(CHAT_MODEL)
                 .build();
 
-        // 4. Load text file from resources/documents/user_life_story.txt
+        // 4. 从 resources/documents/user_life_story.txt 加载文本文件
         String lifeStory = StringLoader.loadFromResource("/documents/user_life_story.txt");
 
-        // 5. Retrieve a Cv object from the agent
+        // 5. 从代理获取 Cv 对象
         long startTime = System.nanoTime();
         long endTime;
         try {
@@ -65,7 +63,7 @@ public class GPULlama3_1b_Basic_Agent_Example_Structured {
             System.out.println(cvStructured);
 
         } catch (Exception e) {
-            endTime = System.nanoTime(); // still measure inference time
+            endTime = System.nanoTime(); // 仍然测量推理时间
             e.printStackTrace();
             System.out.println("\n\n=== CV OBJECT ===");
             System.out.println("Incompatible LLM-generated output. Cv object not created.");

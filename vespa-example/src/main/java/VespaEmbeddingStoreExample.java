@@ -11,21 +11,21 @@ import dev.langchain4j.store.embedding.vespa.VespaEmbeddingStore;
 import java.util.List;
 
 /**
- * Example of integration with Vespa. You need to configure Vespa server side first, instructions are
- * inside of README.md file.
+ * 与 Vespa 集成的示例。你需要先在服务端配置 Vespa，说明在
+ * README.md 文件中。
  */
 public class VespaEmbeddingStoreExample {
 
   public static void main(String[] args) {
     EmbeddingStore<TextSegment> embeddingStore = VespaEmbeddingStore
       .builder()
-      // server url, e.g. https://alexey-heezer.langchain4j.mytenant346.aws-us-east-1c.dev.z.vespa-app.cloud
+      // 服务器 URL，例如 https://alexey-heezer.langchain4j.mytenant346.aws-us-east-1c.dev.z.vespa-app.cloud
       .url("url")
-      // local path to the SSL private key file,
-      // e.g. /Users/user/.vespa/mytenant346.langchain4j.alexey-heezer/data-plane-private-key.pem
+      // SSL 私钥文件的本地路径，
+      // 例如 /Users/user/.vespa/mytenant346.langchain4j.alexey-heezer/data-plane-private-key.pem
       .keyPath("keyPath")
-      // local path to the SSL certificate file,
-      // e.g. /Users/user/.vespa/mytenant346.langchain4j.alexey-heezer/data-plane-public-cert.pem
+      // SSL 证书文件的本地路径，
+      // 例如 /Users/user/.vespa/mytenant346.langchain4j.alexey-heezer/data-plane-public-cert.pem
       .certPath("certPath")
       .build();
 

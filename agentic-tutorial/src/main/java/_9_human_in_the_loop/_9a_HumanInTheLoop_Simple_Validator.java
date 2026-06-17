@@ -24,21 +24,21 @@ public class _9a_HumanInTheLoop_Simple_Validator {
     private static final ChatModel CHAT_MODEL = ChatModelProvider.createChatModel();
 
     public static void main(String[] args) {
-        // 3. Create involved agents
+        // 3. 创建涉及的代理
         HiringDecisionProposer decisionProposer = AgenticServices.agentBuilder(HiringDecisionProposer.class)
                 .chatModel(CHAT_MODEL)
                 .outputKey("modelDecision")
                 .build();
 
-        // 2. Define human in the loop for validation
+        // 2. 定义人在回路中用于验证
         HumanInTheLoop humanValidator = AgenticServices.humanInTheLoopBuilder()
                 .description("validates the model's proposed hiring decision")
-                .outputKey("finalDecision") // checked by human
+                .outputKey("finalDecision") // 由人工审核
                 .responseProvider(scope -> {
                     System.out.println("AI hiring assistant suggests: " + scope.readState("request"));
                     System.out.println("Please confirm the final decision.");
                     System.out.println("Options: Invite on-site (I), Reject (R), Hold (H)");
-                    System.out.print("> "); // we need input validation and error handling in real-life systems
+                    System.out.print("> "); // 在实际系统中需要输入验证和错误处理
                     try {
                         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
                         return reader.readLine();
@@ -48,13 +48,13 @@ public class _9a_HumanInTheLoop_Simple_Validator {
                 })
                 .build();
 
-        // 3. Chain agents into a workflow
+        // 3. 将代理链接成工作流
         UntypedAgent hiringDecisionWorkflow = AgenticServices.sequenceBuilder()
                 .subAgents(decisionProposer, humanValidator)
                 .outputKey("finalDecision")
                 .build();
 
-        // 4. Prepare input arguments
+        // 4. 准备输入参数
         Map<String, Object> input = Map.of(
                 "cvReview", new CvReview(0.85,
                         """
@@ -66,15 +66,15 @@ public class _9a_HumanInTheLoop_Simple_Validator {
                                 """)
         );
 
-        // 5. Run workflow
+        // 5. 运行工作流
         String finalDecision = (String) hiringDecisionWorkflow.invoke(input);
 
         System.out.println("\n=== FINAL DECISION BY HUMAN ===");
         System.out.println("(Invite on-site (I), Reject (R), Hold (H))\n");
         System.out.println(finalDecision);
 
-        // Note: human-in-the-loop and human validation can typically take long for the user to respond.
-        // In this case, async agents are recommended so they don't block the rest of the workflow
-        // that can potentially be executed before the user answer comes.
+        // 注意：人在回路中的人工验证通常需要用户较长时间才能响应。
+        // 在这种情况下，建议使用异步代理，这样它们不会阻塞工作流的其余部分
+        // 这些部分可以在用户回复之前执行。
     }
 }

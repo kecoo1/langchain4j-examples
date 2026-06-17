@@ -17,43 +17,43 @@ import java.util.Map;
 public class _3b_Loop_Agent_Example_States_And_Fail {
 
     static {
-        CustomLogging.setLevel(LogLevels.PRETTY, 300);  // control how much you see from the model calls
+        CustomLogging.setLevel(LogLevels.PRETTY, 300);  // 控制从模型调用中看到的信息量
     }
 
     /**
-     * Here we build the same loop-agent as in 3a, but this time we should see it fail
-     * by trying to tailor the CV to a job description that doesn't fit.
-     * We will also return the latest score and feedback, on top of the final CV,
-     * which will allow us to check if we obtained a good score and if it's worth handing in this CV.
-     * We also show a trick to inspect the intermediary states of the review (it gets overwritten in every loop)
-     * by storing them in a list each time the exit condition is checked (ie. after every agent invocation).
+     * 这里我们构建与 3a 中相同的循环智能体，但这次我们应该看到它失败，
+     * 通过试图将简历定制到不匹配的职位描述。
+     * 我们还将返回最新的评分和反馈，以及最终的简历，
+     * 这样我们可以检查是否获得了良好的评分以及是否值得提交这份简历。
+     * 我们还展示了一个技巧来检查评审的中间状态（每次循环都会被覆盖）
+     * 通过在每次检查退出条件时（即每次智能体调用后）将它们存储在列表中。
      */
 
     private static final ChatModel CHAT_MODEL = ChatModelProvider.createChatModel();
 
     public static void main(String[] args) throws IOException {
 
-        // 1. Create all sub-agents (same as before)
+        // 1. 创建所有子智能体（与之前相同）
         CvReviewer cvReviewer = AgenticServices.agentBuilder(CvReviewer.class)
                 .chatModel(CHAT_MODEL)
-                .outputKey("cvReview") // this gets updated in every iteration with new feedback for the next tailoring
+                .outputKey("cvReview") // 每次迭代都会更新，为下一次定制提供新的反馈
                 .build();
         ScoredCvTailor scoredCvTailor = AgenticServices.agentBuilder(ScoredCvTailor.class)
                 .chatModel(CHAT_MODEL)
-                .outputKey("cv") // this will be updated in every iteration, continuously improving the CV
+                .outputKey("cv") // 每次迭代都会更新，持续改进简历
                 .build();
 
-        // 2. Build the sequence and store the reviews on each exit condition check
-        // It can be important to know whether the exit condition was met or just the max iterations
-        // (eg. John may not even want to bother applying for this job).
-        // You can change the output variable to also contain the last score and feedback, and check yourself after the loop finished.
-        // You can also store the intermediary values in a mutable list to inspect later.
-        // The code below does both things at the same time.
+        // 2. 构建序列并在每次检查退出条件时存储评审
+        // 知道是满足了退出条件还是达到了最大迭代次数可能很重要
+        // （例如，John 可能根本不想申请这份工作）。
+        // 你可以更改输出变量，使其包含最后的评分和反馈，并在循环结束后自行检查。
+        // 你也可以将中间值存储在可变列表中供以后检查。
+        // 下面的代码同时做了这两件事。
         List<CvReview> reviewHistory = new ArrayList<>();
 
-        UntypedAgent reviewedCvGenerator = AgenticServices // use UntypedAgent unless you define the resulting composed agent, see below
-                .loopBuilder().subAgents(cvReviewer, scoredCvTailor) // this can be as many as you want, order matters
-                .outputKey("cvAndReview") // this is the final output we want to observe
+        UntypedAgent reviewedCvGenerator = AgenticServices // 使用 UntypedAgent，除非你定义结果组合智能体，见下方说明
+                .loopBuilder().subAgents(cvReviewer, scoredCvTailor) // 可以添加任意多个智能体，顺序很重要
+                .outputKey("cvAndReview") // 这是我们要观察的最终输出
                 .output(agenticScope -> {
                     Map<String, Object> cvAndReview = Map.of(
                             "cv", agenticScope.readState("cv"),
@@ -63,45 +63,45 @@ public class _3b_Loop_Agent_Example_States_And_Fail {
                 })
                 .exitCondition(scope -> {
                     CvReview review = (CvReview) scope.readState("cvReview");
-                    reviewHistory.add(review); // capture the score+feedback at every agent invocation
-                    System.out.println("Exit check with score=" + review.score);
+                    reviewHistory.add(review); // 捕获每次智能体调用时的评分+反馈
+                    System.out.println("退出检查，评分=" + review.score);
                     return review.score >= 0.8;
                 })
-                .maxIterations(3) // safety to avoid infinite loops, in case exit condition is never met
+                .maxIterations(3) // 安全机制，避免无限循环，以防退出条件始终不满足
                 .build();
 
-        // 3. Load the original arguments from text files in resources/documents/
+        // 3. 从 resources/documents/ 中的文本文件加载原始参数
         // - master_cv.txt
         // - job_description_backend.txt
         String masterCv = StringLoader.loadFromResource("/documents/master_cv.txt");
         String fluteJobDescription = "We are looking for a passionate flute teacher to join our music academy.";
 
-        // 4. Because we use an untyped agent, we need to pass a map of arguments
+        // 4. 因为我们使用的是无类型智能体，所以需要传递一个参数映射
         Map<String, Object> arguments = Map.of(
-                "cv", masterCv, // start with the master CV, it will be continuously improved
+                "cv", masterCv, // 从主简历开始，它将不断改进
                 "jobDescription", fluteJobDescription
         );
 
-        // 5. Call the composed agent to generate the tailored CV
+        // 5. 调用组合智能体生成定制简历
         Map<String, Object> cvAndReview = (Map<String, Object>) reviewedCvGenerator.invoke(arguments);
 
-        // You can observe the steps in the logs, for example:
-        // Round 1 output: "content": "{\n  \"score\": 0.0,\n  \"feedback\": \"This CV is not suitable for the flute teacher position at our music academy...
-        // Round 2 output: "content": "{\n  \"score\": 0.3,\n  \"feedback\": \"John's CV demonstrates strong soft skills such as communication, patience, and adaptability, which are important in a teaching role. However, the absence of formal music training or ...
-        // Round 3 output: "content": "{\n  \"score\": 0.4,\n  \"feedback\": \"John Doe demonstrates strong soft skills and mentoring experience,...
+        // 你可以在日志中观察步骤，例如：
+        // 第1轮输出："content": "{\n  \"score\": 0.0,\n  \"feedback\": \"This CV is not suitable for the flute teacher position at our music academy...
+        // 第2轮输出："content": "{\n  \"score\": 0.3,\n  \"feedback\": \"John's CV demonstrates strong soft skills such as communication, patience, and adaptability, which are important in a teaching role. However, the absence of formal music training or ...
+        // 第3轮输出："content": "{\n  \"score\": 0.4,\n  \"feedback\": \"John Doe demonstrates strong soft skills and mentoring experience,...
 
-        System.out.println("=== REVIEWED CV FOR FLUTE TEACHER ===");
-        System.out.println(cvAndReview.get("cv")); // the final CV after the loop
+        System.out.println("=== 为长笛老师定制的评审后简历 ===");
+        System.out.println(cvAndReview.get("cv")); // 循环后的最终简历
 
-        // now you get the finalReview in the output map so you can check
-        // if the final score and feedback meet your requirements
+        // 现在你在输出映射中得到 finalReview，这样你可以检查
+        // 最终的评分和反馈是否满足你的要求
         CvReview review = (CvReview) cvAndReview.get("finalReview");
-        System.out.println("=== FINAL REVIEW FOR FLUTE TEACHER ===");
+        System.out.println("=== 长笛老师的最终评审 ===");
         System.out.println("CV" + (review.score >= 0.8 ? " passes" : " does not pass") + " with score=" + review.score);
         System.out.println("Final feedback: " + review.feedback);
 
-        // in reviewHistory you find the full history of reviews
-        System.out.println("=== FULL REVIEW HISTORY FOR FLUTE TEACHER ===");
+        // 在 reviewHistory 中你可以找到完整的评审历史
+        System.out.println("=== 长笛老师的完整评审历史 ===");
         System.out.println(reviewHistory);
 
     }

@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Advanced Supervisor Example with explicit AgenticScope to inspect evolving context
+ * 高级监督者示例，使用显式 AgenticScope 检查演变的上下文
  */
 public class _7b_Supervisor_Orchestration_Advanced {
 
@@ -31,17 +31,17 @@ public class _7b_Supervisor_Orchestration_Advanced {
     private static final ChatModel CHAT_MODEL = ChatModelProvider.createChatModel();
 
     /**
-     * In this example we build a similar supervisor as in _7a_Supervisor_Orchestration,
-     * but we explore a number of extra features of the Supervisor:
-     * - typed supervisor,
-     * - context engineering,
-     * - output strategies,
-     * - call chain observation,
-     * - context evolution inspection
+     * 在此示例中，我们构建一个类似于 _7a_Supervisor_Orchestration 的监督者，
+     * 但探索监督者的一些额外功能：
+     * - 类型化监督者，
+     * - 上下文工程，
+     * - 输出策略，
+     * - 调用链观察，
+     * - 上下文演变检查
      */
     public static void main(String[] args) throws IOException {
 
-        // 1. Define subagents
+        // 1. 定义子代理
         HrCvReviewer hrReviewer = AgenticServices.agentBuilder(HrCvReviewer.class)
                 .chatModel(CHAT_MODEL)
                 .build();
@@ -62,21 +62,21 @@ public class _7b_Supervisor_Orchestration_Advanced {
                 .outputKey("response")
                 .build();
 
-        // 2. Build supervisor
+        // 2. 构建监督者
 
         HiringSupervisor hiringSupervisor = AgenticServices
                 .supervisorBuilder(HiringSupervisor.class)
                 .chatModel(CHAT_MODEL)
                 .subAgents(hrReviewer, managerReviewer, teamReviewer, interviewOrganizer, emailAssistant)
                 .contextGenerationStrategy(SupervisorContextStrategy.CHAT_MEMORY_AND_SUMMARIZATION)
-                // depending on what your supervisor needs to know about what the sub-agents have been doing,
-                // you can choose contextGenerationStrategy CHAT_MEMORY, SUMMARIZATION, or CHAT_MEMORY_AND_SUMMARIZATION
-                .responseStrategy(SupervisorResponseStrategy.SCORED) // this strategy uses a scorer model to decide weather the LAST response or the SUMMARY solves the user request best
-                // an output function here would override the response strategy
+                // 根据监督者需要了解子代理正在做什么，
+                // 你可以选择 contextGenerationStrategy CHAT_MEMORY、SUMMARIZATION 或 CHAT_MEMORY_AND_SUMMARIZATION
+                .responseStrategy(SupervisorResponseStrategy.SCORED) // 此策略使用评分模型来决定最近响应或摘要哪个最能解决用户请求
+                // 此处的输出函数将覆盖响应策略
                 .supervisorContext("Policy: Always check HR first, escalate if needed, reject low-fit.")
                 .build();
 
-        // 3. Load input data
+        // 3. 加载输入数据
         String jobDescription = StringLoader.loadFromResource("/documents/job_description_backend.txt");
         String candidateCv = StringLoader.loadFromResource("/documents/tailored_cv.txt");
         String candidateContact = StringLoader.loadFromResource("/documents/candidate_contact.txt");
@@ -90,7 +90,7 @@ public class _7b_Supervisor_Orchestration_Advanced {
                 + "HR Requirements:\n" + hrRequirements + "\n"
                 + "Phone Interview Notes:\n" + phoneInterviewNotes;
 
-        // 4. Invoke supervisor
+        // 4. 调用监督者
         long start = System.nanoTime();
         ResultWithAgenticScope<String> decision = hiringSupervisor.invoke(request, "Manager technical review is most important.");
         long end = System.nanoTime();
@@ -98,9 +98,9 @@ public class _7b_Supervisor_Orchestration_Advanced {
         System.out.println("=== Hiring Supervisor finished in " + ((end - start) / 1_000_000_000.0) + "s ===");
         System.out.println(decision.result());
 
-        // Print collected contexts
+        // 打印收集的上下文
         System.out.println("\n=== Context as Conversation ===");
-        System.out.println(decision.agenticScope().contextAsConversation()); // will work in next release
+        System.out.println(decision.agenticScope().contextAsConversation()); // 将在下一个版本中生效
 
     }
 }
